@@ -1,1 +1,1283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Trắc Nghiệm Lịch Sử 11</title>
+  <style>
+    /* =======================================================================
+       BIẾN MÀU GIAO DIỆN SÁNG / TỐI (LIGHT / DARK MODE)
+       ======================================================================= */
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f1f3f8;
+      --text: #111827;
+      --text-muted: #525866;
+      --border: #dfe3ec;
+      --primary: #b91c1c;
+      --primary-hover: #991b1b;
+      --primary-soft: #fef2f2;
+      --accent: #b45309;
+      --accent-soft: #fffbeb;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #047857;
+      --danger-bg: #fff1f2;
+      --danger-border: #f43f5e;
+      --danger-text: #be123c;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #b45309;
+    }
 
+    html.dark {
+      --bg: #0b0d12;
+      --surface: #141821;
+      --surface-2: #1d2330;
+      --text: #f8fafc;
+      --text-muted: #9ca3af;
+      --border: #2a3140;
+      --primary: #ef4444;
+      --primary-hover: #f87171;
+      --primary-soft: rgba(239, 68, 68, 0.16);
+      --accent: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --success-border: #10b981;
+      --success-text: #34d399;
+      --danger-bg: rgba(244, 63, 94, 0.15);
+      --danger-border: #f43f5e;
+      --danger-text: #fb7185;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --warn-border: #f59e0b;
+      --warn-text: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: clip;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =======================================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH TRÊN CÙNG (MOBILE-FIRST)
+       ======================================================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .container {
+      max-width: 940px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+    }
+
+    .header-inner {
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .header-inner {
+        padding: 14px 0;
+        gap: 10px;
+      }
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #b91c1c 0%, #d97706 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    @media (min-width: 640px) {
+      .brand h1 {
+        font-size: 18px;
+      }
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .controls-row {
+        width: auto;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      flex: 1;
+      padding: 3px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .mode-switch {
+        flex: initial;
+        padding: 4px;
+      }
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 10px;
+      min-height: 44px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .mode-btn {
+        padding: 8px 14px;
+        min-height: 38px;
+        font-size: 13px;
+      }
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 12px;
+      min-height: 44px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .icon-btn {
+        padding: 8px 12px;
+        min-height: 38px;
+        font-size: 13px;
+      }
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* =======================================================================
+       Ô TÌM KIẾM & BỘ LỌC CHỦ ĐỀ
+       ======================================================================= */
+    .search-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 42px 10px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .search-input {
+        font-size: 14px;
+        min-height: 40px;
+      }
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .topic-tabs {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 4px;
+      scrollbar-width: none;
+    }
+
+    .topic-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .topic-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      padding: 8px 13px;
+      min-height: 42px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .topic-tab {
+        padding: 7px 14px;
+        min-height: 36px;
+        font-size: 13px;
+      }
+    }
+
+    .topic-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* =======================================================================
+       THANH THỐNG KÊ CHẾ ĐỘ LUYỆN THI
+       ======================================================================= */
+    .quiz-bar {
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .quiz-bar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+    }
+
+    .quiz-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+      .quiz-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        font-size: 13px;
+      }
+    }
+
+    .stat-correct { color: var(--success-text); }
+    .stat-wrong { color: var(--danger-text); }
+    .stat-rate { color: var(--primary); }
+
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .quiz-actions { width: auto; }
+    }
+
+    .progress-track {
+      flex: 1 1 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .progress-track { flex: 0 0 110px; }
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .btn-shuffle {
+      flex: 1;
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 9px 12px;
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 768px) {
+      .btn-shuffle { flex: initial; padding: 7px 12px; min-height: 36px; }
+    }
+
+    .btn-shuffle:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-wrong-retry {
+      flex: 1;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 9px 12px;
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 768px) {
+      .btn-wrong-retry { flex: initial; padding: 7px 12px; min-height: 36px; }
+    }
+
+    .btn-wrong-retry:hover {
+      background: var(--warn-border);
+      color: #ffffff;
+    }
+
+    .btn-wrong-retry:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* =======================================================================
+       NỘI DUNG CÂU HỎI & PHƯƠNG ÁN TRẢ LỜI
+       ======================================================================= */
+    main {
+      flex: 1;
+      padding: 16px 0 32px;
+    }
+
+    @media (min-width: 640px) {
+      main { padding: 22px 0 36px; }
+    }
+
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    @media (min-width: 640px) {
+      .meta-bar { margin-bottom: 16px; font-size: 13px; }
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .questions-list { gap: 16px; }
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    @media (min-width: 640px) {
+      .q-card { border-radius: 16px; padding: 20px; }
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-badge.part-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .q-index {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .q-title {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+      .q-title { margin: 0 0 16px; font-size: 16px; }
+    }
+
+    .q-num {
+      color: var(--primary);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .passage-box {
+      background: var(--surface-2);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .passage-quote {
+      margin: 0;
+      font-style: italic;
+    }
+
+    .passage-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .passage-source {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    @media (min-width: 640px) {
+      .options-list { gap: 10px; }
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .opt-btn { flex-wrap: nowrap; padding: 12px 14px; gap: 12px; }
+    }
+
+    .opt-btn.interactive { cursor: pointer; }
+
+    .opt-btn.interactive:hover,
+    .opt-btn.interactive:active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .opt-btn.dimmed { opacity: 0.72; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--success-border);
+      border-color: var(--success-border);
+      color: #ffffff;
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger-border);
+      border-color: var(--danger-border);
+      color: #ffffff;
+    }
+
+    .opt-text {
+      flex: 1 1 calc(100% - 42px);
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .opt-text { flex: 1; }
+    }
+
+    .opt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      margin-left: 38px;
+    }
+
+    @media (min-width: 640px) {
+      .opt-tag {
+        font-size: 12px;
+        margin-left: auto;
+        background: transparent;
+        padding: 0;
+      }
+    }
+
+    .opt-btn.correct .opt-tag { color: var(--success-text); }
+    .opt-btn.wrong .opt-tag { color: var(--danger-text); }
+
+    /* Phần II: Câu hỏi Đúng - Sai */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tf-row {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .tf-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        gap: 14px;
+      }
+    }
+
+    .tf-row.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .tf-row.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .tf-statement {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .tf-key {
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .tf-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-pill {
+      flex: 1;
+      min-width: 78px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .tf-pill {
+        flex: initial;
+        min-height: 38px;
+        padding: 6px 14px;
+      }
+    }
+
+    .tf-pill.interactive:hover,
+    .tf-pill.interactive:active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .tf-pill:disabled { cursor: default; }
+
+    .tf-pill.pill-correct {
+      background: var(--success-border);
+      border-color: var(--success-border);
+      color: #ffffff;
+    }
+
+    .tf-pill.pill-wrong {
+      background: var(--danger-border);
+      border-color: var(--danger-border);
+      color: #ffffff;
+    }
+
+    .tf-pill.pill-dimmed { opacity: 0.55; }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .empty-btn {
+      margin-top: 14px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 11px 18px;
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* =======================================================================
+       CHÂN TRANG
+       ======================================================================= */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+    }
+
+    .top-link {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--primary);
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 13px;
+      min-height: 44px;
+      padding: 9px 18px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .top-link:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h1>Ôn Tập Trắc Nghiệm Lịch Sử 11</h1>
+        </div>
+
+        <div class="controls-row">
+          <div class="mode-switch">
+            <button id="modeReviewBtn" type="button" class="mode-btn active">Ôn tập (Xem đáp án)</button>
+            <button id="modeQuizBtn" type="button" class="mode-btn">Luyện thi (Ngẫu nhiên)</button>
+          </div>
+
+          <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Đổi giao diện Sáng/Tối">
+            <span id="themeLabel">Giao diện Tối</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="searchWrap" class="search-wrap">
+        <span class="search-icon">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Tìm kiếm từ khóa câu hỏi, tư liệu hoặc đáp án..."
+        />
+        <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="Xóa từ khóa">✕</button>
+      </div>
+
+      <div id="topicTabs" class="topic-tabs"></div>
+
+      <div id="quizStatsBar" class="quiz-bar hidden">
+        <div class="quiz-stats">
+          <span>Đã làm: <strong id="statAnswered">0/0</strong></span>
+          <span class="stat-correct">Đúng: <strong id="statCorrect">0</strong></span>
+          <span class="stat-wrong">Sai: <strong id="statWrong">0</strong></span>
+          <span class="stat-rate">Tỷ lệ đúng: <strong id="statRate">0%</strong></span>
+        </div>
+
+        <div class="quiz-actions">
+          <div class="progress-track">
+            <div id="progressBar" class="progress-fill"></div>
+          </div>
+          <button id="retryWrongBtn" type="button" class="btn-wrong-retry" disabled>Ôn lại các câu làm sai (0)</button>
+          <button id="shuffleQuizBtn" type="button" class="btn-shuffle">Làm lại (Xáo trộn mới)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="meta-bar">
+        <p id="resultCountText" style="margin:0;">Đang tải dữ liệu...</p>
+        <span id="wrongModeBanner" class="hidden" style="color:var(--warn-text);font-weight:600;">Đang làm lại các câu trả lời sai</span>
+      </div>
+
+      <div id="questionsContainer" class="questions-list"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div style="font-size:16px;font-weight:600;">Không tìm thấy câu hỏi phù hợp</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Thử thay đổi từ khóa hoặc chọn lại chủ đề khác.</div>
+        <button id="resetFilterBtn" type="button" class="empty-btn">Đặt lại bộ lọc</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <button type="button" class="top-link" onclick="window.scrollTo({top:0,behavior:'smooth'})">Lên đầu trang ↑</button>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CƠ SỞ DỮ LIỆU 40 CÂU HỎI ĐỀ CƯƠNG ÔN TẬP LỊCH SỬ 11 (PHẦN I & PHẦN II)
+    // =========================================================================
+    const QUESTIONS = [
+      // --------- PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN (32 CÂU) ---------
+      // Chủ đề 1: Cách mạng tư sản và sự phát triển của CNTB (8 câu)
+      {
+        id: 'P1-1', part: 1, lesson: 1,
+        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
+        qNum: 'Câu 1 (CĐ 1)',
+        question: 'Cách mạng tư sản Anh (thế kỷ XVII) diễn ra chủ yếu dưới hình thức nào?',
+        options: {
+          A: 'Chiến tranh giành độc lập dân tộc.',
+          B: 'Nội chiến giữa Quốc hội và nhà vua.',
+          C: 'Cải cách từ trên xuống.',
+          D: 'Đấu tranh nghị trường hòa bình.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'P1-2', part: 1, lesson: 1,
+        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
+        qNum: 'Câu 2 (CĐ 1)',
+        question: 'Cách mạng tư sản Pháp (1789 - 1799) được đánh giá là',
+        options: {
+          A: 'cuộc cách mạng tư sản triệt để nhất thời cận đại.',
+          B: 'cuộc cách mạng tư sản đầu tiên trên thế giới.',
+          C: 'cuộc cách mạng tư sản không triệt để.',
+          D: 'cuộc cách mạng diễn ra dưới hình thức nội chiến.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'P1-3', part: 1, lesson: 1,
+        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
+        qNum: 'Câu 3 (CĐ 1)',
+        question: 'Cuộc cách mạng tư sản nào được coi là cuộc cách mạng tư sản đầu tiên trên thế giới?',
+        options: {
+          A: 'Cách mạng Anh (1640).',
+          B: 'Cách mạng Hà Lan (thế kỷ XVI).',
+          C: 'Cách mạng Mỹ (1776).',
+          D: 'Cách mạng Pháp (1789).'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'P1-4', part: 1, lesson: 1,
+        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
+        qNum: 'Câu 4 (CĐ 1)',
+        question: 'Đặc điểm nổi bật của chế độ chính trị nước Anh sau Cách mạng tư sản (1688) là',
+        options: {
+          A: 'chế độ cộng hòa tổng thống.',
+          B: 'chế độ quân chủ lập hiến.',
+          C: 'chế độ quân chủ chuyên chế.',
+          D: 'chế độ cộng hòa đại nghị.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'P1-5', part: 1, lesson: 1,
+        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
+        qNum: 'Câu 5 (CĐ 1)',
+        question: 'Cuộc Chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ (1775 - 1783) đã dẫn đến sự ra đời của quốc gia nào?',
+        options: {
+          A: 'Ca-na-đa.',
+          B: 'Mê-hi-cô.',
+          C: 'Hợp chúng quốc Hoa Kỳ.',
+          D: 'Bra-xin.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'P1-6', part: 1, lesson: 1,
+        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
+        qNum: 'Câu 6 (CĐ 1)',
+        question: 'Bản Hiến pháp đầu tiên của nước Mỹ (1787) đã xác lập chế độ chính trị nào?',
+        options: {
+          A: 'Quân chủ lập hiến.',
+          B: 'Cộng hòa đại nghị.',
+          C: 'Cộng hòa tổng thống, phân chia tam quyền.',
+          D: 'Cộng hòa xã hội chủ nghĩa.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'P1-7', part: 1, lesson: 1,
+        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
+        qNum: 'Câu 7 (CĐ 1)',
+        question: 'Cách mạng công nghiệp lần thứ nhất (nửa sau thế kỷ XVIII - giữa thế kỷ XIX) khởi đầu từ quốc gia nào?',
+        options: {
+          A: 'Pháp.',
+          B: 'Đức.',
+          C: 'Anh.',
+          D: 'Mỹ.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'P1-8', part: 1, lesson: 1,
+        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
+        qNum: 'Câu 8 (CĐ 1)',
+        question: 'Thành tựu quan trọng nhất của Cách mạng công nghiệp lần thứ nhất là',
+        options: {
+          A: 'máy kéo sợi Gien-ni.',
+          B: 'máy hơi nước của Giêm Oát.',
+          C: 'đầu máy xe lửa Xti-phen-xơn.',
+          D: 'tàu thủy chạy bằng hơi nước Phơn-tơn.'
+        },
+        answer: 'B'
+      },
+
+      // Chủ đề 2: CNXH từ 1917 đến nay (5 câu)
+      {
+        id: 'P1-9', part: 1, lesson: 2,
+        lessonLabel: 'Chủ đề 2: CNXH từ 1917 đến nay',
+        qNum: 'Câu 9 (CĐ 2)',
+        question: 'Cách mạng tháng Mười Nga năm 1917 do Đảng nào lãnh đạo?',
+        options: {
+          A: 'Đảng Bôn-sê-vích.',
+          B: 'Đảng Men-sê-vích.',
+          C: 'Đảng Xã hội Cách mạng.',
+          D: 'Đảng Dân chủ Lập hiến.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'P1-10', part: 1, lesson: 2,
+        lessonLabel: 'Chủ đề 2: CNXH từ 1917 đến nay',
+        qNum: 'Câu 10 (CĐ 2)',
+        question: 'Cách mạng tháng Mười Nga năm 1917 mang tính chất là',
+        options: {
+          A: 'cách mạng dân chủ tư sản.',
+          B: 'cách mạng xã hội chủ nghĩa.',
+          C: 'cách mạng dân chủ tư sản kiểu mới.',
+          D: 'cách mạng giải phóng dân tộc.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'P1-11', part: 1, lesson: 2,
+        lessonLabel: 'Chủ đề 2: CNXH từ 1917 đến nay',
+        qNum: 'Câu 11 (CĐ 2)',
+        question: 'Người trực tiếp lãnh đạo Cách mạng tháng Mười Nga năm 1917 là',
+        options: {
+          A: 'Xta-lin.',
+          B: 'Lê-nin.',
+          C: 'Truốt-xki.',
+          D: 'Kê-ren-xki.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'P1-12', part: 1, lesson: 2,
+        lessonLabel: 'Chủ đề 2: CNXH từ 1917 đến nay',
+        qNum: 'Câu 12 (CĐ 2)',
+        question: 'Chính sách Kinh tế mới (NEP) do Lê-nin đề ra năm 1921 nhằm',
+        options: {
+          A: 'thay thế Chính sách Cộng sản thời chiến, khôi phục và phát triển kinh tế.',
+          B: 'thực hiện công nghiệp hóa xã hội chủ nghĩa.',
+          C: 'tiến hành tập thể hóa nông nghiệp.',
+          D: 'xây dựng nền kinh tế kế hoạch hóa tập trung.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'P1-13', part: 1, lesson: 2,
+        lessonLabel: 'Chủ đề 2: CNXH từ 1917 đến nay',
+        qNum: 'Câu 13 (CĐ 2)',
+        question: 'Liên bang Cộng hòa xã hội chủ nghĩa Xô viết (Liên Xô) được thành lập vào năm nào?',
+        options: {
+          A: '1917.',
+          B: '1921.',
+          C: '1922.',
+          D: '1924.'
+        },
+        answer: 'C'
+      },
+
+      // Chủ đề 3: Đông Nam Á (5 câu)
+      {
+        id: 'P1-14', part: 1, lesson: 3,
+        lessonLabel: 'Chủ đề 3: Đông Nam Á',
+        qNum: 'Câu 14 (CĐ 3)',
+        question: 'Quốc gia Đông Nam Á nào duy nhất không bị biến thành thuộc địa của chủ nghĩa thực dân phương Tây?',
+        options: {
+          A: 'Việt Nam.',
+          B: 'In-đô-nê-xi-a.',
+          C: 'Thái Lan.',
+          D: 'Phi-líp-pin.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'P1-15', part: 1, lesson: 3,
+        lessonLabel: 'Chủ đề 3: Đông Nam Á',
+        qNum: 'Câu 15 (CĐ 3)',
+        question: 'In-đô-nê-xi-a tuyên bố độc lập vào ngày nào?',
+        options: {
+          A: '17-8-1945.',
+          B: '2-9-1945.',
+          C: '12-10-1945.',
+          D: '4-7-1946.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'P1-16', part: 1, lesson: 3,
+        lessonLabel: 'Chủ đề 3: Đông Nam Á',
+        qNum: 'Câu 16 (CĐ 3)',
+        question: 'ASEAN (Hiệp hội các quốc gia Đông Nam Á) được thành lập tại đâu và vào thời gian nào?',
+        options: {
+          A: 'Gia-các-ta (In-đô-nê-xi-a), ngày 8-8-1967.',
+          B: 'Băng Cốc (Thái Lan), ngày 8-8-1967.',
+          C: 'Ma-ni-la (Phi-líp-pin), ngày 8-8-1967.',
+          D: 'Cua-la Lăm-pơ (Ma-lai-xi-a), ngày 8-8-1967.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'P1-17', part: 1, lesson: 3,
+        lessonLabel: 'Chủ đề 3: Đông Nam Á',
+        qNum: 'Câu 17 (CĐ 3)',
+        question: 'Năm 1995, Việt Nam chính thức gia nhập ASEAN, trở thành thành viên thứ bao nhiêu?',
+        options: {
+          A: '5.',
+          B: '6.',
+          C: '7.',
+          D: '8.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'P1-18', part: 1, lesson: 3,
+        lessonLabel: 'Chủ đề 3: Đông Nam Á',
+        qNum: 'Câu 18 (CĐ 3)',
+        question: 'Mục tiêu chính của ASEAN là',
+        options: {
+          A: 'hợp tác phát triển kinh tế, duy trì hòa bình và ổn định khu vực.',
+          B: 'liên minh quân sự chống lại các nước lớn.',
+          C: 'thành lập một nhà nước Đông Nam Á thống nhất.',
+          D: 'xóa bỏ hoàn toàn biên giới quốc gia giữa các nước thành viên.'
+        },
+        answer: 'A'
+      },
+
+      // Chủ đề 4: Chiến tranh và hòa bình (6 câu)
+      {
+        id: 'P1-19', part: 1, lesson: 4,
+        lessonLabel: 'Chủ đề 4: Chiến tranh và hòa bình',
+        qNum: 'Câu 19 (CĐ 4)',
+        question: 'Nguyên nhân sâu xa của Chiến tranh thế giới thứ nhất (1914 - 1918) là',
+        options: {
+          A: 'sự phát triển không đều của chủ nghĩa tư bản và mâu thuẫn giữa các nước đế quốc về thị trường, thuộc địa.',
+          B: 'vụ ám sát Thái tử Áo-Hung tại Xa-ra-e-vô.',
+          C: 'sự trỗi dậy của chủ nghĩa phát xít.',
+          D: 'cuộc khủng hoảng kinh tế thế giới 1929 - 1933.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'P1-20', part: 1, lesson: 4,
+        lessonLabel: 'Chủ đề 4: Chiến tranh và hòa bình',
+        qNum: 'Câu 20 (CĐ 4)',
+        question: 'Chiến tranh thế giới thứ nhất (1914 - 1918) diễn ra giữa hai khối quân sự nào?',
+        options: {
+          A: 'Khối Liên minh (Đức, Áo-Hung) và khối Hiệp ước (Anh, Pháp, Nga).',
+          B: 'Khối Trục và khối Đồng minh.',
+          C: 'Khối NATO và khối Vác-sa-va.',
+          D: 'Khối Đồng minh và khối Trung lập.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'P1-21', part: 1, lesson: 4,
+        lessonLabel: 'Chủ đề 4: Chiến tranh và hòa bình',
+        qNum: 'Câu 21 (CĐ 4)',
+        question: 'Sự kiện nào đánh dấu Chiến tranh thế giới thứ hai bùng nổ?',
+        options: {
+          A: 'Đức tấn công Ba Lan (1-9-1939).',
+          B: 'Đức tấn công Liên Xô (22-6-1941).',
+          C: 'Nhật Bản đánh Trân Châu Cảng (7-12-1941).',
+          D: 'Đức chiếm Áo (3-1938).'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'P1-22', part: 1, lesson: 4,
+        lessonLabel: 'Chủ đề 4: Chiến tranh và hòa bình',
+        qNum: 'Câu 22 (CĐ 4)',
+        question: 'Ngày 7-12-1941, sự kiện nào đánh dấu Chiến tranh thế giới thứ hai lan rộng ra toàn thế giới?',
+        options: {
+          A: 'Đức tấn công Liên Xô.',
