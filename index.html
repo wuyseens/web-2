@@ -1,25 +1,24 @@
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn Tập Trắc Nghiệm Lịch Sử 11</title>
+  <title>Ôn Tập Trắc Nghiệm SQL Server (3 Đề - 150 Câu)</title>
   <style>
-    /* =======================================================================
-       BIẾN MÀU GIAO DIỆN SÁNG / TỐI (LIGHT / DARK MODE)
-       ======================================================================= */
+    /* =====================================================================
+       BẢNG MÀU & GIAO DIỆN SÁNG / TỐI (LIGHT & DARK MODE)
+       ===================================================================== */
     :root {
-      --bg: #f6f7fb;
+      --bg: #f4f7fb;
       --surface: #ffffff;
-      --surface-2: #f1f3f8;
-      --text: #111827;
-      --text-muted: #525866;
-      --border: #dfe3ec;
-      --primary: #b91c1c;
-      --primary-hover: #991b1b;
-      --primary-soft: #fef2f2;
-      --accent: #b45309;
-      --accent-soft: #fffbeb;
+      --surface-2: #edf2f7;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #dbe4ee;
+      --primary: #0369a1;
+      --primary-hover: #075985;
+      --primary-soft: #e0f2fe;
       --success-bg: #ecfdf5;
       --success-border: #10b981;
       --success-text: #047857;
@@ -32,17 +31,15 @@
     }
 
     html.dark {
-      --bg: #0b0d12;
-      --surface: #141821;
-      --surface-2: #1d2330;
+      --bg: #070d16;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
       --text: #f8fafc;
-      --text-muted: #9ca3af;
-      --border: #2a3140;
-      --primary: #ef4444;
-      --primary-hover: #f87171;
-      --primary-soft: rgba(239, 68, 68, 0.16);
-      --accent: #fbbf24;
-      --accent-soft: rgba(245, 158, 11, 0.15);
+      --text-muted: #94a3b8;
+      --border: #243247;
+      --primary: #38bdf8;
+      --primary-hover: #7dd3fc;
+      --primary-soft: rgba(56, 189, 248, 0.16);
       --success-bg: rgba(16, 185, 129, 0.15);
       --success-border: #10b981;
       --success-text: #34d399;
@@ -83,16 +80,16 @@
       display: none !important;
     }
 
-    /* =======================================================================
-       THANH ĐIỀU HƯỚNG CỐ ĐỊNH TRÊN CÙNG (MOBILE-FIRST)
-       ======================================================================= */
+    /* =====================================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY HEADER)
+       ===================================================================== */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 8px rgba(3, 105, 161, 0.06);
       padding-top: env(safe-area-inset-top);
     }
 
@@ -118,7 +115,7 @@
 
     @media (min-width: 640px) {
       .header-inner {
-        padding: 14px 0;
+        padding: 12px 0;
         gap: 10px;
       }
     }
@@ -143,18 +140,18 @@
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: linear-gradient(135deg, #b91c1c 0%, #d97706 100%);
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.25);
+      box-shadow: 0 2px 6px rgba(3, 105, 161, 0.25);
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       line-height: 1.25;
     }
@@ -258,9 +255,56 @@
       color: var(--primary);
     }
 
-    /* =======================================================================
-       Ô TÌM KIẾM & BỘ LỌC CHỦ ĐỀ
-       ======================================================================= */
+    /* Bộ lọc chuyển đổi giữa 3 đề hoặc Tất cả 150 câu */
+    .exam-filter {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .exam-filter {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+    }
+
+    .exam-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      padding: 8px 10px;
+      min-height: 42px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .exam-tab {
+        padding: 7px 13px;
+        min-height: 36px;
+        font-size: 13px;
+      }
+    }
+
+    .exam-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .exam-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Ô tìm kiếm dùng font-size 16px trên mobile tránh tự phóng to */
     .search-wrap {
       position: relative;
       width: 100%;
@@ -319,53 +363,7 @@
       font-size: 14px;
     }
 
-    .topic-tabs {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 2px 2px 4px;
-      scrollbar-width: none;
-    }
-
-    .topic-tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .topic-tab {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text-muted);
-      padding: 8px 13px;
-      min-height: 42px;
-      border-radius: 11px;
-      font-size: 12.5px;
-      font-weight: 500;
-      white-space: nowrap;
-      flex-shrink: 0;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    @media (min-width: 640px) {
-      .topic-tab {
-        padding: 7px 14px;
-        min-height: 36px;
-        font-size: 13px;
-      }
-    }
-
-    .topic-tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    /* =======================================================================
-       THANH THỐNG KÊ CHẾ ĐỘ LUYỆN THI
-       ======================================================================= */
+    /* Thanh thống kê chế độ Luyện thi */
     .quiz-bar {
       padding-top: 9px;
       border-top: 1px solid var(--border);
@@ -402,9 +400,17 @@
       }
     }
 
-    .stat-correct { color: var(--success-text); }
-    .stat-wrong { color: var(--danger-text); }
-    .stat-rate { color: var(--primary); }
+    .stat-correct {
+      color: var(--success-text);
+    }
+
+    .stat-wrong {
+      color: var(--danger-text);
+    }
+
+    .stat-rate {
+      color: var(--primary);
+    }
 
     .quiz-actions {
       display: flex;
@@ -415,7 +421,9 @@
     }
 
     @media (min-width: 768px) {
-      .quiz-actions { width: auto; }
+      .quiz-actions {
+        width: auto;
+      }
     }
 
     .progress-track {
@@ -427,7 +435,9 @@
     }
 
     @media (min-width: 768px) {
-      .progress-track { flex: 0 0 110px; }
+      .progress-track {
+        flex: 0 0 110px;
+      }
     }
 
     .progress-fill {
@@ -453,7 +463,11 @@
     }
 
     @media (min-width: 768px) {
-      .btn-shuffle { flex: initial; padding: 7px 12px; min-height: 36px; }
+      .btn-shuffle {
+        flex: initial;
+        padding: 7px 12px;
+        min-height: 36px;
+      }
     }
 
     .btn-shuffle:hover {
@@ -477,7 +491,11 @@
     }
 
     @media (min-width: 768px) {
-      .btn-wrong-retry { flex: initial; padding: 7px 12px; min-height: 36px; }
+      .btn-wrong-retry {
+        flex: initial;
+        padding: 7px 12px;
+        min-height: 36px;
+      }
     }
 
     .btn-wrong-retry:hover {
@@ -490,16 +508,18 @@
       cursor: not-allowed;
     }
 
-    /* =======================================================================
-       NỘI DUNG CÂU HỎI & PHƯƠNG ÁN TRẢ LỜI
-       ======================================================================= */
+    /* =====================================================================
+       NỘI DUNG CÂU HỎI & LỰA CHỌN ĐÁP ÁN
+       ===================================================================== */
     main {
       flex: 1;
       padding: 16px 0 32px;
     }
 
     @media (min-width: 640px) {
-      main { padding: 22px 0 36px; }
+      main {
+        padding: 22px 0 36px;
+      }
     }
 
     .meta-bar {
@@ -515,7 +535,10 @@
     }
 
     @media (min-width: 640px) {
-      .meta-bar { margin-bottom: 16px; font-size: 13px; }
+      .meta-bar {
+        margin-bottom: 16px;
+        font-size: 13px;
+      }
     }
 
     .questions-list {
@@ -525,7 +548,9 @@
     }
 
     @media (min-width: 640px) {
-      .questions-list { gap: 16px; }
+      .questions-list {
+        gap: 16px;
+      }
     }
 
     .q-card {
@@ -537,7 +562,10 @@
     }
 
     @media (min-width: 640px) {
-      .q-card { border-radius: 16px; padding: 20px; }
+      .q-card {
+        border-radius: 16px;
+        padding: 20px;
+      }
     }
 
     .q-header {
@@ -549,13 +577,6 @@
       flex-wrap: wrap;
     }
 
-    .q-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
     .q-badge {
       display: inline-block;
       padding: 4px 10px;
@@ -564,11 +585,6 @@
       font-weight: 600;
       background: var(--primary-soft);
       color: var(--primary);
-    }
-
-    .q-badge.part-badge {
-      background: var(--accent-soft);
-      color: var(--accent);
     }
 
     .q-index {
@@ -586,45 +602,16 @@
     }
 
     @media (min-width: 640px) {
-      .q-title { margin: 0 0 16px; font-size: 16px; }
+      .q-title {
+        margin: 0 0 16px;
+        font-size: 16px;
+      }
     }
 
     .q-num {
       color: var(--primary);
       font-weight: 700;
       margin-right: 4px;
-    }
-
-    .passage-box {
-      background: var(--surface-2);
-      border-left: 4px solid var(--primary);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--text);
-    }
-
-    .passage-quote {
-      margin: 0;
-      font-style: italic;
-    }
-
-    .passage-list {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .passage-source {
-      margin-top: 8px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      font-weight: 500;
-      text-align: right;
     }
 
     .options-list {
@@ -634,7 +621,9 @@
     }
 
     @media (min-width: 640px) {
-      .options-list { gap: 10px; }
+      .options-list {
+        gap: 10px;
+      }
     }
 
     .opt-btn {
@@ -657,10 +646,16 @@
     }
 
     @media (min-width: 640px) {
-      .opt-btn { flex-wrap: nowrap; padding: 12px 14px; gap: 12px; }
+      .opt-btn {
+        flex-wrap: nowrap;
+        padding: 12px 14px;
+        gap: 12px;
+      }
     }
 
-    .opt-btn.interactive { cursor: pointer; }
+    .opt-btn.interactive {
+      cursor: pointer;
+    }
 
     .opt-btn.interactive:hover,
     .opt-btn.interactive:active {
@@ -668,7 +663,9 @@
       background: var(--primary-soft);
     }
 
-    .opt-btn:disabled { cursor: default; }
+    .opt-btn:disabled {
+      cursor: default;
+    }
 
     .opt-btn.correct {
       background: var(--success-bg);
@@ -680,7 +677,9 @@
       border-color: var(--danger-border);
     }
 
-    .opt-btn.dimmed { opacity: 0.72; }
+    .opt-btn.dimmed {
+      opacity: 0.72;
+    }
 
     .opt-letter {
       width: 28px;
@@ -717,7 +716,9 @@
     }
 
     @media (min-width: 640px) {
-      .opt-text { flex: 1; }
+      .opt-text {
+        flex: 1;
+      }
     }
 
     .opt-tag {
@@ -739,120 +740,13 @@
       }
     }
 
-    .opt-btn.correct .opt-tag { color: var(--success-text); }
-    .opt-btn.wrong .opt-tag { color: var(--danger-text); }
-
-    /* Phần II: Câu hỏi Đúng - Sai */
-    .tf-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .opt-btn.correct .opt-tag {
+      color: var(--success-text);
     }
 
-    .tf-row {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: all 0.15s ease;
+    .opt-btn.wrong .opt-tag {
+      color: var(--danger-text);
     }
-
-    @media (min-width: 640px) {
-      .tf-row {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        padding: 12px 14px;
-        gap: 14px;
-      }
-    }
-
-    .tf-row.correct {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-    }
-
-    .tf-row.wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-    }
-
-    .tf-statement {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 14px;
-      line-height: 1.55;
-      flex: 1;
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-    .tf-key {
-      font-weight: 700;
-      color: var(--primary);
-      flex-shrink: 0;
-    }
-
-    .tf-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .tf-pill {
-      flex: 1;
-      min-width: 78px;
-      min-height: 44px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      transition: all 0.15s ease;
-    }
-
-    @media (min-width: 640px) {
-      .tf-pill {
-        flex: initial;
-        min-height: 38px;
-        padding: 6px 14px;
-      }
-    }
-
-    .tf-pill.interactive:hover,
-    .tf-pill.interactive:active {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .tf-pill:disabled { cursor: default; }
-
-    .tf-pill.pill-correct {
-      background: var(--success-border);
-      border-color: var(--success-border);
-      color: #ffffff;
-    }
-
-    .tf-pill.pill-wrong {
-      background: var(--danger-border);
-      border-color: var(--danger-border);
-      color: #ffffff;
-    }
-
-    .tf-pill.pill-dimmed { opacity: 0.55; }
 
     .empty-state {
       text-align: center;
@@ -875,9 +769,9 @@
       cursor: pointer;
     }
 
-    /* =======================================================================
-       CHÂN TRANG
-       ======================================================================= */
+    /* =====================================================================
+       CHÂN TRANG CHỈ CÓ NÚT LÊN ĐẦU TRANG
+       ===================================================================== */
     footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
@@ -913,10 +807,10 @@
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">
             <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
             </svg>
           </div>
-          <h1>Ôn Tập Trắc Nghiệm Lịch Sử 11</h1>
+          <h1>Ôn Tập Trắc Nghiệm SQL Server (3 Đề - 150 Câu)</h1>
         </div>
 
         <div class="controls-row">
@@ -931,6 +825,14 @@
         </div>
       </div>
 
+      <!-- Bộ lọc chuyển đổi giữa 3 đề hoặc Tất cả 150 câu -->
+      <div class="exam-filter" role="tablist" aria-label="Chọn bộ đề">
+        <button type="button" class="exam-tab active" data-exam="ALL">Tất cả (150 câu)</button>
+        <button type="button" class="exam-tab" data-exam="Đề 1">Đề 1 (50 câu)</button>
+        <button type="button" class="exam-tab" data-exam="Đề 2">Đề 2 (50 câu)</button>
+        <button type="button" class="exam-tab" data-exam="Đề 3">Đề 3 (50 câu)</button>
+      </div>
+
       <div id="searchWrap" class="search-wrap">
         <span class="search-icon">
           <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -941,12 +843,10 @@
           type="text"
           id="searchInput"
           class="search-input"
-          placeholder="Tìm kiếm từ khóa câu hỏi, tư liệu hoặc đáp án..."
+          placeholder="Tìm kiếm từ khóa câu hỏi hoặc đáp án..."
         />
         <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="Xóa từ khóa">✕</button>
       </div>
-
-      <div id="topicTabs" class="topic-tabs"></div>
 
       <div id="quizStatsBar" class="quiz-bar hidden">
         <div class="quiz-stats">
@@ -978,8 +878,8 @@
 
       <div id="emptyState" class="empty-state hidden">
         <div style="font-size:16px;font-weight:600;">Không tìm thấy câu hỏi phù hợp</div>
-        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Thử thay đổi từ khóa hoặc chọn lại chủ đề khác.</div>
-        <button id="resetFilterBtn" type="button" class="empty-btn">Đặt lại bộ lọc</button>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Thử nhập từ khóa khác để tìm kiếm.</div>
+        <button id="resetFilterBtn" type="button" class="empty-btn">Đặt lại tìm kiếm</button>
       </div>
     </div>
   </main>
@@ -990,294 +890,557 @@
 
   <script>
     // =========================================================================
-    // CƠ SỞ DỮ LIỆU 40 CÂU HỎI ĐỀ CƯƠNG ÔN TẬP LỊCH SỬ 11 (PHẦN I & PHẦN II)
+    // CƠ SỞ DỮ LIỆU 3 ĐỀ SQL SERVER (ĐỀ 1: 50 CÂU, ĐỀ 2: 50 CÂU, ĐỀ 3: 50 CÂU)
     // =========================================================================
+    const DE_1_RAW = `1: Quy tắc bắt buộc khi sử dụng mệnh đề phân nhóm GROUP BY kết hợp với các hàm thống kê gộp (như SUM, COUNT, AVG) trong câu lệnh SELECT là gì? | A: Khi đã sử dụng mệnh đề GROUP BY thì tuyệt đối không được phép sử dụng mệnh đề lọc WHERE | B: Mệnh đề GROUP BY chỉ cho phép phân nhóm tối đa trên một cột duy nhất của bảng dữ liệu | C: Các hàm thống kê gộp như COUNT, SUM, AVG bắt buộc phải được viết lặp lại ở trong mệnh đề GROUP BY | D: Các cột nằm trong mệnh đề SELECT (không nằm trong hàm gộp) bắt buộc phải có mặt trong GROUP BY | Đáp án: D
+2: Trong lập trình T-SQL trên SQL Server, biến cục bộ (Local Variable) và biến toàn cục (Global Variable / System Function) được phân biệt bằng ký hiệu tiếp đầu ngữ nào? | A: Biến cục bộ bắt đầu bằng dấu $, còn biến toàn cục bắt đầu bằng dấu # | B: Biến cục bộ bắt đầu bằng hai dấu @@, còn biến toàn cục bắt đầu bằng một dấu @ | C: Biến cục bộ bắt đầu bằng dấu &, còn biến toàn cục bắt đầu bằng dấu % | D: Biến cục bộ bắt đầu bằng một dấu @, còn biến toàn cục bắt đầu bằng hai dấu @@ | Đáp án: D
+3: Trong câu lệnh SELECT ho, ten, gioitinh, tuoi FROM Sinhvien ORDER BY 3, 4, các con số 3, 4 nằm sau từ khóa ORDER BY có ý nghĩa gì? | A: Chia kết quả hiển thị thành 3 nhóm lớn và mỗi nhóm lớn có tối đa 4 sinh viên | B: Chỉ lấy ra dòng dữ liệu thứ 3 và dòng dữ liệu thứ 4 trong tập kết quả truy vấn | C: Sắp xếp kết quả theo cột thứ 3 (gioitinh) và cột thứ 4 (tuoi) trong danh sách chọn | D: Sắp xếp các sinh viên có độ tuổi nằm trong khoảng từ 3 tuổi cho đến 4 tuổi | Đáp án: C
+4: Thành phần nào trong SQL Server là tập hợp các đối tượng lập trình và công cụ đồ họa dùng để sao chép, di chuyển và chuyển đổi dữ liệu? | A: Dịch vụ tìm kiếm Full Text Search Service | B: Dịch vụ thông báo Notification Services | C: Dịch vụ cân bằng tải mạng Service Broker | D: Dịch vụ tích hợp Integration Services | Đáp án: D
+5: Khi cần thêm một cột mới có tên là email với kiểu dữ liệu VARCHAR(20) vào bảng Sinhvien đã tồn tại, ta dùng câu lệnh nào? | A: UPDATE TABLE Sinhvien ADD email VARCHAR(20) | B: MODIFY TABLE Sinhvien INSERT email VARCHAR(20) | C: ALTER TABLE Sinhvien ADD email VARCHAR(20) | D: ALTER TABLE Sinhvien ADD COLUMN email VARCHAR(20) | Đáp án: C
+6: Khi thiết lập khóa ngoại (Foreign Key) tham chiếu đến khóa chính của một bảng khác, yêu cầu bắt buộc giữa hai cột này là gì? | A: Phải có cùng tên cột và cùng nằm trong một bảng | B: Phải được thiết lập thuộc tính tự động tăng Identity | C: Phải có kiểu dữ liệu là chuỗi ký tự độ dài cố định | D: Phải có cùng kiểu dữ liệu và cùng kích thước lưu trữ | Đáp án: D
+7: Sự khác biệt cốt lõi về chức năng giữa mệnh đề WHERE và mệnh đề HAVING trong một câu lệnh truy vấn SELECT có phân nhóm là gì? | A: WHERE cho phép sử dụng trực tiếp các hàm gộp (SUM, COUNT), còn HAVING thì không cho phép | B: HAVING có thể sử dụng độc lập ở mọi câu lệnh SELECT mà không cần có mệnh đề GROUP BY | C: WHERE lọc các dòng dữ liệu trước khi phân nhóm, còn HAVING lọc các nhóm sau khi đã GROUP BY | D: HAVING lọc các dòng dữ liệu trước khi phân nhóm, còn WHERE lọc các nhóm sau khi đã GROUP BY | Đáp án: C
+8: Trong mệnh đề WHERE, biểu thức điều kiện WHERE cuoiky BETWEEN 5 AND 7 tương đương với biểu thức so sánh logic nào sau đây? | A: Tương đương với: WHERE cuoiky >= 5 OR cuoiky <= 7 | B: Tương đương với: WHERE cuoiky = 5 OR cuoiky = 7 | C: Tương đương với: WHERE cuoiky > 5 AND cuoiky < 7 | D: Tương đương với: WHERE cuoiky >= 5 AND cuoiky <= 7 | Đáp án: D
+9: Câu lệnh SELECT ho, ten, diemhp INTO Hocbong FROM Sinhvien, Diem WHERE ... sẽ thực hiện công việc gì khi được chạy? | A: Tạo ra một bảng mới hoàn toàn có tên Hocbong chứa cấu trúc và dữ liệu từ kết quả truy vấn | B: Xóa bỏ bảng Sinhvien và bảng Diem rồi đổi tên chúng thành một bảng duy nhất là Hocbong | C: Chèn thêm dữ liệu vào cuối bảng Hocbong đã được tạo sẵn từ trước trong cơ sở dữ liệu | D: Chỉ tạo ra một khung nhìn ảo tạm thời trên bộ nhớ RAM chứ không lưu thành bảng trong CSDL | Đáp án: A
+10: Hệ quản trị cơ sở dữ liệu Microsoft SQL Server hoạt động chính yếu dựa trên mô hình kiến trúc mạng nào sau đây? | A: Mô hình máy khách - máy chủ Client/Server | B: Mô hình tính toán độc lập trên máy đơn lẻ | C: Mô hình truyền thông tuần tự điểm nối điểm | D: Mô hình mạng ngang hàng phân tán Peer-to-Peer | Đáp án: A
+11: Biến toàn cục hệ thống nào trong SQL Server dùng để lưu giữ mã số lỗi của câu lệnh T-SQL vừa mới được thực thi? | A: Biến toàn cục hệ thống @@VERSION | B: Biến toàn cục hệ thống @@SERVERNAME | C: Biến toàn cục hệ thống @@FETCH_STATUS | D: Biến toàn cục hệ thống @@ERROR | Đáp án: D
+12: Trong cấu trúc vòng lặp WHILE của T-SQL, hai từ khóa điều khiển BREAK và CONTINUE có tác dụng khác nhau như thế nào? | A: Cả hai từ khóa BREAK và CONTINUE đều có tác dụng tắt máy chủ SQL Server ngay khi vòng lặp thực hiện được một vòng | B: CONTINUE giúp thoát khỏi vòng lặp WHILE ngay lập tức; còn BREAK quay trở lại đầu vòng lặp WHILE để kiểm tra lại điều kiện | C: BREAK dùng để tạm dừng vòng lặp trong 5 giây rồi chạy tiếp; còn CONTINUE dùng để hủy bỏ toàn bộ giao tác đang mở | D: BREAK giúp thoát khỏi vòng lặp WHILE ngay lập tức; còn CONTINUE quay trở lại đầu vòng lặp WHILE và bỏ qua các lệnh phía sau nó | Đáp án: D
+13: Thành phần nào của SQL Server đóng vai trò là dịch vụ cân bằng tải, giúp thực hiện nhiều thao tác dữ liệu bằng cách dùng hàng đợi lưu tạm thời? | A: Thành phần dịch vụ tìm kiếm Full Text Search | B: Thành phần dịch vụ sao lưu Replication | C: Thành phần dịch vụ thông báo Notification | D: Thành phần dịch vụ cân bằng tải Service Broker | Đáp án: D
+14: Khi sử dụng mệnh đề ORDER BY để sắp xếp kết quả truy vấn, số lượng cột tối đa được phép đưa vào danh sách sắp xếp là bao nhiêu cột và chiều mặc định là gì? | A: Tối đa 16 cột, mặc định là sắp xếp tăng dần (ASC) | B: Tối đa 8 cột, mặc định là sắp xếp tăng dần (ASC) | C: Tối đa 32 cột, mặc định là sắp xếp giảm dần (DESC) | D: Tối đa 64 cột, mặc định là không sắp xếp theo thứ tự | Đáp án: A
+15: Khi câu lệnh UPDATE được thực thi trên một bảng có gắn Trigger, dữ liệu chứa bên trong hai bảng logic INSERTED và DELETED sẽ như thế nào? | A: Bảng INSERTED chứa toàn bộ dữ liệu của cả bảng gốc, còn bảng DELETED chỉ chứa duy nhất cột khóa chính của dòng vừa sửa | B: Bảng DELETED chứa các dòng dữ liệu cũ trước khi sửa, còn bảng INSERTED chứa các dòng dữ liệu mới sau khi đã được cập nhật | C: Bảng INSERTED chứa các dòng dữ liệu cũ trước khi sửa, còn bảng DELETED chứa các dòng dữ liệu mới sau khi đã được cập nhật | D: Cả hai bảng INSERTED và DELETED đều hoàn toàn trống rỗng vì SQL Server tạo riêng một bảng thứ ba tên là UPDATED | Đáp án: B
+16: Khi thực hiện truy vấn dữ liệu bằng lệnh SELECT, nếu muốn loại bỏ các dòng dữ liệu trùng lặp để chỉ hiển thị các dòng duy nhất trong kết quả, ta dùng từ khóa nào? | A: Sử dụng từ khóa ALL ngay sau từ khóa SELECT | B: Sử dụng từ khóa UNIQUE ngay sau từ khóa FROM | C: Sử dụng từ khóa DISTINCT ngay sau từ khóa SELECT | D: Sử dụng từ khóa DIFFERENT ngay sau từ khóa WHERE | Đáp án: C
+17: Theo tài liệu giáo trình, hạn chế nào sau đây là ĐÚNG khi nói về khả năng kích hoạt của đối tượng Trigger trong SQL Server? | A: Trigger không được tạo trên bảng tạm hoặc bảng hệ thống, và lệnh TRUNCATE TABLE hay WRITETEXT không kích hoạt được Trigger DELETE | B: Trên mỗi một bảng dữ liệu người dùng chỉ được phép tạo tối đa duy nhất một Trigger cho cả ba hành động INSERT, UPDATE, DELETE | C: Khi một bảng đã có định nghĩa Trigger thì người dùng không thể thực hiện câu lệnh cập nhật UPDATE trên bảng đó nữa | D: Trigger không thể truy vấn hay tham chiếu đến các bảng dữ liệu khác ngoài bảng mà Trigger đó đang được định nghĩa trực tiếp | Đáp án: A
+18: Trong khai báo ràng buộc FOREIGN KEY, hành vi mặc định nào sẽ ngăn không cho phép xóa hoặc cập nhật bản ghi ở bảng cha nếu nó đang được tham chiếu bởi bản ghi ở bảng con? | A: Tùy chọn mặc định có tên là NO ACTION | B: Tùy chọn mặc định có tên là CASCADE | C: Tùy chọn mặc định có tên là SET NULL | D: Tùy chọn mặc định có tên là SET DEFAULT | Đáp án: A
+19: Để thay đổi kiểu dữ liệu của cột ho trong bảng Sinhvien thành NVARCHAR(50) và cho phép nhận giá trị NULL, câu lệnh nào sau đây là đúng cú pháp? | A: CHANGE TABLE Sinhvien ALTER ho NVARCHAR(50) NULL | B: UPDATE TABLE Sinhvien SET COLUMN ho NVARCHAR(50) NULL | C: ALTER TABLE Sinhvien ALTER COLUMN ho NVARCHAR(50) NULL | D: ALTER TABLE Sinhvien MODIFY COLUMN ho NVARCHAR(50) NULL | Đáp án: C
+20: Tính chất nào trong 4 tính chất ACID của giao tác quy định rằng: 'Một giao dịch có nhiều thao tác thì hoặc là toàn bộ các thao tác đều được thực hiện thành công, hoặc không thao tác nào được thực hiện'? | A: Tính Nhất quán (Consistency) | B: Tính Bền vững (Durability) | C: Tính Nguyên tố (Atomicity) | D: Tính Cô lập (Isolation) | Đáp án: C
+21: Để hiển thị danh sách sinh viên có họ tên KHÔNG bắt đầu bằng một trong các chữ cái N, L hoặc T, biểu thức điều kiện nào sau đây là chính xác? | A: WHERE HoTen NOT IN (N'N%', N'L%', N'T%') | B: WHERE HoTen LIKE N'[!NLT]%' AND HoTen IS NOT NULL | C: WHERE HoTen <> N'N%' AND HoTen <> N'L%' | D: WHERE HoTen NOT LIKE N'[NLT]%' (hoặc LIKE N'[^NLT]%') | Đáp án: D
+22: Trong cấu trúc vòng lặp WHILE, nếu muốn tạm dừng thực thi một khoảng thời gian trước khi xử lý tiếp các phát biểu sau đó, ta dùng lệnh nào? | A: Sử dụng câu lệnh SLEEP TIME / PAUSE <TIME> | B: Sử dụng câu lệnh WAITFOR DELAY / TIME <TIME> | C: Sử dụng câu lệnh HOLD EXECUTION <TIME> | D: Sử dụng câu lệnh STOP LOOP FOR <TIME> | Đáp án: B
+23: Khi sử dụng toán tử LIKE để kiểm tra khuôn dạng chuỗi trong SQL Server, ký tự đại diện gạch dưới (_) có ý nghĩa là gì? | A: Đại diện cho một chuỗi gồm không hoặc nhiều ký tự | B: Đại diện cho một ký tự đơn bất kỳ tại vị trí đó | C: Đại diện cho một khoảng trắng bắt buộc trong chuỗi | D: Đại diện cho ký tự kết thúc của một dòng văn bản | Đáp án: B
+24: Trong biểu thức tìm kiếm khuôn dạng WHERE ten LIKE N'[AB]%', ký tự đại diện [AB]% sẽ lọc ra những sinh viên có tên như thế nào? | A: Tên bắt buộc phải có hai chữ cái đầu tiên là chữ AB | B: Tên không được phép bắt đầu bằng chữ A hoặc chữ B | C: Tên có ký tự đầu tiên bắt đầu bằng chữ A hoặc chữ B | D: Tên có chứa chữ A ở đầu và chữ B ở vị trí cuối cùng | Đáp án: C
+25: Trong lý thuyết cơ sở dữ liệu, một Giao tác (Transaction) lý tưởng phải đảm bảo đầy đủ 4 tính chất viết tắt là ACID. Từ viết tắt ACID đại diện cho 4 thuật ngữ tiếng Anh nào? | A: Atomicity (Tính nguyên tố), Consistency (Tính nhất quán), Isolation (Tính cô lập), Durability (Tính bền vững) | B: Automatic (Tính tự động), Concurrent (Tính đồng thời), Immediate (Tính tức thời), Distributed (Tính phân tán) | C: Access (Tính truy cập), Control (Tính điều khiển), Index (Tính chỉ mục), Database (Tính cơ sở dữ liệu) | D: Accuracy (Tính chính xác), Completeness (Tính đầy đủ), Integration (Tính tích hợp), Dynamic (Tính năng động) | Đáp án: A
+26: Ngôn ngữ truy vấn có cấu trúc SQL được phát triển từ ngôn ngữ SEQUEL bởi hãng công nghệ nào vào những năm 1970? | A: Tập đoàn phần mềm Microsoft tại Washington | B: Tập đoàn máy tính Apple tại thành phố Cupertino | C: Tập đoàn công nghệ IBM tại bang California | D: Tập đoàn cơ sở dữ liệu Oracle tại Redwood | Đáp án: C
+27: Trong câu lệnh SELECT, để lấy ra chính xác 10% số lượng bản ghi đầu tiên hiện có trong bảng Sinhvien, ta sử dụng cú pháp nào? | A: SELECT TOP 10% * FROM Sinhvien | B: SELECT TOP 10 PERCENT * FROM Sinhvien | C: SELECT LIMIT 10 PERCENT * FROM Sinhvien | D: SELECT FIRST 10 PERCENT * FROM Sinhvien | Đáp án: B
+28: Đối tượng Trigger trong hệ quản trị cơ sở dữ liệu SQL Server được kích hoạt thực thi theo cơ chế nào sau đây? | A: Được kích hoạt tự động mỗi khi người dùng thực hiện câu lệnh truy vấn SELECT để xem dữ liệu hoặc khi đăng nhập vào hệ thống | B: Được người lập trình gọi thực thi trực tiếp thông qua câu lệnh EXECUTE <tên_trigger> kèm theo danh sách các tham số đầu vào | C: Được thực hiện hoàn toàn tự động khi có các sự kiện thay đổi dữ liệu (INSERT, UPDATE hoặc DELETE) tác động lên bảng mà nó gắn liền | D: Được dịch vụ SQL Server Agent tự động chạy định kỳ vào lúc 0 giờ sáng mỗi ngày để dọn dẹp các tập tin nhật ký giao dịch | Đáp án: C
+29: Thành phần nào trong kiến trúc SQL Server đóng vai trò là phần lõi, có chức năng lưu trữ dữ liệu dưới dạng bảng và hỗ trợ các kết nối? | A: Dịch vụ tích hợp dữ liệu Integration Services | B: Dịch vụ báo cáo dữ liệu Reporting Services | C: Thành phần lõi lưu trữ Database Engine | D: Dịch vụ phân tích dữ liệu Analysis Services | Đáp án: C
+30: Để tạo mới một bảng dữ liệu trong cơ sở dữ liệu SQL Server bằng ngôn ngữ T-SQL, ta sử dụng câu lệnh nào sau đây? | A: Sử dụng câu lệnh CREATE TABLE <tên_bảng> | B: Sử dụng câu lệnh ALTER TABLE <tên_bảng> | C: Sử dụng câu lệnh INSERT TABLE <tên_bảng> | D: Sử dụng câu lệnh MAKE TABLE <tên_bảng> | Đáp án: A
+31: Trong lập trình giao tác T-SQL, các câu lệnh bắt đầu giao tác, xác nhận hoàn tất giao tác, hủy bỏ giao tác và đánh dấu vị trí lưu giao tác lần lượt là gì? | A: BEGIN TRAN, COMMIT TRAN, ROLLBACK TRAN và SAVE TRAN | B: OPEN TRAN, CLOSE TRAN, DELETE TRAN và STORE TRAN | C: CREATE TRAN, ALTER TRAN, DROP TRAN và BACKUP TRAN | D: START TRAN, FINISH TRAN, CANCEL TRAN và KEEP TRAN | Đáp án: A
+32: Sự khác biệt về cơ chế hoạt động và phạm vi áp dụng giữa hai loại Trigger là AFTER (hoặc FOR) và INSTEAD OF trong SQL Server là gì? | A: INSTEAD OF thực hiện sau khi thao tác kích hoạt đã chạy xong; còn AFTER sẽ hủy bỏ thao tác kích hoạt và chỉ dùng riêng cho đối tượng View | B: AFTER chỉ bắt được sự kiện thêm mới INSERT; còn INSTEAD OF chỉ bắt được hai sự kiện là cập nhật UPDATE và xóa dữ liệu DELETE | C: Cả hai loại AFTER và INSTEAD OF đều không được phép sử dụng lệnh ROLLBACK TRANSACTION ở bên trong phần thân của Trigger | D: AFTER thực hiện sau khi thao tác kích hoạt đã chạy và không định nghĩa được cho View; còn INSTEAD OF chạy thay thế cho thao tác kích hoạt và dùng được cho View | Đáp án: D
+33: Phát biểu nào sau đây là ĐÚNG khi nói về biến toàn cục (bắt đầu bằng @@) trong hệ quản trị cơ sở dữ liệu SQL Server? | A: Người sử dụng có thể dùng lệnh SET @@ROWCOUNT = 100 để thay đổi trực tiếp số lượng dòng thực tế đang lưu trong bảng dữ liệu | B: Là các biến hệ thống do SQL Server cung cấp và tự động cập nhật giá trị, người dùng không thể gán giá trị trực tiếp cho chúng | C: Biến toàn cục sẽ tự động bị xóa khỏi hệ thống vĩnh viễn ngay sau khi người dùng thực hiện xong một câu lệnh SELECT | D: Là các biến do người lập trình tự khai báo bằng lệnh DECLARE @@ten_bien và chỉ có tác dụng bên trong một thủ tục duy nhất | Đáp án: B
+34: Trong khai báo ràng buộc FOREIGN KEY, tùy chọn nào sẽ tự động xóa hoặc cập nhật các bản ghi liên quan ở bảng con nếu bản ghi được tham chiếu ở bảng cha bị xóa hoặc cập nhật? | A: Tùy chọn ON DELETE SET NULL / ON UPDATE SET NULL | B: Tùy chọn ON DELETE NO ACTION / ON UPDATE NO ACTION | C: Tùy chọn ON DELETE CASCADE / ON UPDATE CASCADE | D: Tùy chọn ON DELETE RESTRICT / ON UPDATE RESTRICT | Đáp án: C
+35: Ngôn ngữ truy vấn dữ liệu mở rộng được sử dụng chính thức trong hệ quản trị Microsoft SQL Server có tên gọi là gì? | A: Ngôn ngữ truy vấn mở rộng Jet-SQL chuẩn | B: Ngôn ngữ truy vấn mở rộng Transact-SQL | C: Ngôn ngữ truy vấn mở rộng SQL*Plus chuẩn | D: Ngôn ngữ truy vấn mở rộng PL/SQL chuẩn | Đáp án: B
+36: Nếu bảng Nganh đang có khóa chính được tham chiếu bởi khóa ngoại fk_manganh của bảng Sinhvien, muốn xóa bảng Nganh thì ta phải làm gì trước? | A: Phải xóa ràng buộc khóa ngoại fk_manganh ở bảng Sinhvien trước | B: Phải thêm một khóa chính mới vào bảng Nganh trước khi xóa bảng | C: Phải dùng lệnh SELECT để đọc hết dữ liệu của bảng Nganh ra ngoài | D: Phải đổi tên bảng Nganh sang một tên khác rồi mới thực hiện xóa | Đáp án: A
+37: Để xóa hoàn toàn một cột có tên là dienthoai ra khỏi cấu trúc của bảng Sinhvien, ta thực hiện câu lệnh T-SQL nào sau đây? | A: ALTER TABLE Sinhvien DELETE COLUMN dienthoai | B: DROP COLUMN dienthoai FROM TABLE Sinhvien | C: ALTER TABLE Sinhvien DROP COLUMN dienthoai | D: DELETE COLUMN dienthoai FROM Sinhvien | Đáp án: C
+38: Trong biểu thức kiểm tra tuổi của sinh viên khi tạo ràng buộc CHECK, tổ hợp hàm nào được dùng để lấy năm hiện tại của hệ thống trừ đi năm sinh? | A: Biểu thức YEAR(GETDATE()) - YEAR(ngaysinh) >= 18 | B: Biểu thức DAY(TODAY()) - DAY(ngaysinh) >= 18 | C: Biểu thức MONTH(GETDATE()) - MONTH(ngaysinh) >= 18 | D: Biểu thức DATE(NOW()) - DATE(ngaysinh) >= 18 | Đáp án: A
+39: Trong một hệ thống cơ sở dữ liệu Microsoft SQL Server, số lượng người dùng tối đa có thể cùng khai thác dữ liệu tại một thời điểm là bao nhiêu? | A: Tối đa là 50000 người dùng khai thác cùng lúc | B: Tối đa là 30000 người dùng khai thác cùng lúc | C: Tối đa là 20000 người dùng khai thác cùng lúc | D: Tối đa là 10000 người dùng khai thác cùng lúc | Đáp án: B
+40: Để tạm thời vô hiệu hóa một ràng buộc có tên fk_manganh trên bảng Sinhvien mà không xóa bỏ nó, ta sử dụng cú pháp nào? | A: ALTER TABLE Sinhvien STOP CONSTRAINT fk_manganh | B: ALTER TABLE Sinhvien UNCHECK CONSTRAINT fk_manganh | C: ALTER TABLE Sinhvien DISABLE CONSTRAINT fk_manganh | D: ALTER TABLE Sinhvien NOCHECK CONSTRAINT fk_manganh | Đáp án: D
+41: Trong SQL Server, dịch vụ nào giúp phân tích dữ liệu hiệu quả bằng kỹ thuật khai thác dữ liệu (datamining) và hình khối nhiều chiều (multi-dimension cubes)? | A: Dịch vụ quản lý báo cáo Reporting Services | B: Dịch vụ điều phối hàng đợi Service Broker | C: Dịch vụ lưu trữ dữ liệu Database Engine | D: Dịch vụ phân tích dữ liệu Analysis Services | Đáp án: D
+42: Tính chất nào trong 4 tính chất ACID của giao tác quy định rằng: 'Một giao tác khi đang thực hiện sẽ không làm ảnh hưởng và không bị ảnh hưởng bởi các giao tác khác đang thực hiện đồng thời'? | A: Tính Nhất quán (Consistency) | B: Tính Cô lập (Isolation) | C: Tính Bền vững (Durability) | D: Tính Nguyên tố (Atomicity) | Đáp án: B
+43: Cho đoạn lệnh: DECLARE @Number int; SET @Number = 1; WHILE @Number < 5 BEGIN SET @Number = @Number + 1 END; SELECT @Number. Kết quả in ra của @Number là bao nhiêu? | A: Kết quả in ra màn hình là số 6 | B: Kết quả in ra màn hình là số 4 | C: Kết quả in ra màn hình là số 1 | D: Kết quả in ra màn hình là số 5 | Đáp án: D
+44: Trong mệnh đề WHERE của câu lệnh SELECT, để kiểm tra giá trị của cột cuoiky có đang bị bỏ trống (chưa có điểm) hay không, cách viết nào sau đây là ĐÚNG? | A: WHERE cuoiky IS NULL | B: WHERE cuoiky == NULL | C: WHERE cuoiky = NULL | D: WHERE cuoiky LIKE NULL | Đáp án: A
+45: Cú pháp nào sau đây là HỢP LỆ khi đặt bí danh (alias) có chứa khoảng trắng và tiếng Việt cho các cột trong danh sách chọn của lệnh SELECT? | A: SELECT malop == 'Mã lớp', tenlop / 'Tên lớp', makhoa : 'Mã khoa' FROM Lop | B: SELECT malop RENAME 'Mã lớp', tenlop RENAME 'Tên lớp' FROM Lop | C: SELECT ALIAS(malop, 'Mã lớp'), ALIAS(tenlop, 'Tên lớp') FROM Lop | D: SELECT 'Mã lớp' = malop, tenlop 'Tên lớp', makhoa AS 'Mã khoa' FROM Lop | Đáp án: D
+46: Biến toàn cục hệ thống nào trong SQL Server trả về số lượng dòng bị tác động bởi câu lệnh SQL vừa thực hiện liền trước đó? | A: Biến toàn cục hệ thống @@ROWCOUNT | B: Biến toàn cục hệ thống @@ERROR | C: Biến toàn cục hệ thống @@IDENTITY | D: Biến toàn cục hệ thống @@TRANCOUNT | Đáp án: A
+47: Trong cấu trúc tổng quát của câu lệnh truy vấn SELECT, thứ tự xuất hiện đúng của các mệnh đề (nếu có đầy đủ) phải tuân theo trình tự nào sau đây? | A: SELECT / FROM / INTO / WHERE / HAVING / GROUP BY / ORDER BY | B: SELECT / INTO / FROM / WHERE / GROUP BY / HAVING / ORDER BY | C: FROM / WHERE / SELECT / INTO / GROUP BY / HAVING / ORDER BY | D: SELECT / WHERE / FROM / GROUP BY / ORDER BY / HAVING / INTO | Đáp án: B
+48: Khi muốn xóa bỏ một ràng buộc có tên ck_ngaysinh đã được thiết lập trên bảng Sinhvien, ta sử dụng câu lệnh nào sau đây? | A: ALTER TABLE Sinhvien DROP CONSTRAINT ck_ngaysinh | B: DROP CONSTRAINT ck_ngaysinh ON TABLE Sinhvien | C: REMOVE CONSTRAINT ck_ngaysinh FROM Sinhvien | D: ALTER TABLE Sinhvien DELETE CONSTRAINT ck_ngaysinh | Đáp án: A
+49: Khi một Trigger được kích hoạt trong SQL Server, hệ thống tự động tạo ra và quản lý hai bảng logic đặc biệt nào trong bộ nhớ để lưu trữ dữ liệu bị tác động? | A: Hai bảng logic có tên là INSERTED và DELETED | B: Hai bảng logic có tên là BEFORE_DATA và AFTER_DATA | C: Hai bảng logic có tên là OLD_TABLE và NEW_TABLE | D: Hai bảng logic có tên là UPDATED và SELECTED | Đáp án: A
+50: Câu lệnh DROP TABLE <tên_bảng> trong SQL Server sẽ thực hiện thao tác nào sau đây đối với bảng được chỉ định? | A: Chỉ xóa các ràng buộc khóa ngoại và chỉ mục mà không làm mất dữ liệu của bảng | B: Chỉ xóa toàn bộ các dòng dữ liệu bên trong bảng nhưng vẫn giữ lại cấu trúc bảng | C: Xóa vĩnh viễn cấu trúc bảng cùng toàn bộ dữ liệu, chỉ mục, trigger và ràng buộc | D: Đưa bảng dữ liệu vào thùng rác tạm thời để người dùng có thể phục hồi lại sau | Đáp án: C`;
+
+    const DE_2_RAW = `1: Trong các nhóm quyền Database Roles, nhóm quyền nào cho phép người dùng thực hiện các câu lệnh ngôn ngữ định nghĩa dữ liệu DDL (CREATE, ALTER, DROP) trong Database? | A: Nhóm quyền Database Role có tên là db_ddladmin | B: Nhóm quyền Database Role có tên là db_backupoperator | C: Nhóm quyền Database Role có tên là db_accessadmin | D: Nhóm quyền Database Role có tên là db_securityadmin | Đáp án: A
+2: Tập tin nhật ký giao dịch (Transaction Log File) trong cấu trúc lưu trữ của SQL Server có phần mở rộng mặc định là gì? | A: Tập tin nhật ký có phần mở rộng là *.sql | B: Tập tin nhật ký có phần mở rộng là *.ndf | C: Tập tin nhật ký có phần mở rộng là *.ldf | D: Tập tin nhật ký có phần mở rộng là *.mdf | Đáp án: C
+3: Trong thủ tục lưu trữ của SQL Server, lệnh RETURN được dùng để kết thúc thủ tục và trả về một giá trị số nguyên. Theo quy ước chuẩn, giá trị mặc định khi thành công và không thành công là gì? | A: Mặc định thành công là RETURN 100, quy ước không thành công là RETURN 0 | B: Mặc định thành công là RETURN 0, quy ước không thành công là RETURN -1 (hoặc khác 0) | C: Mặc định thành công là RETURN NULL, quy ước không thành công là RETURN ERROR | D: Mặc định thành công là RETURN TRUE, quy ước không thành công là RETURN FALSE | Đáp án: B
+4: Trong bài toán viết Trigger không cho phép xóa cùng lúc nhiều hơn 2 lớp trong bảng DMLOP, điều kiện kiểm tra nào được sử dụng trong Trigger FOR DELETE? | A: IF ((SELECT COUNT(*) FROM INSERTED) > 2) BEGIN PRINT ... ROLLBACK TRANSACTION END | B: IF ((SELECT COUNT(*) FROM DMLOP) > 2) BEGIN PRINT ... COMMIT TRANSACTION END | C: IF ((SELECT COUNT(*) FROM DELETED) > 2) BEGIN PRINT ... ROLLBACK TRANSACTION END | D: IF (@@FETCH_STATUS > 2) BEGIN PRINT ... ROLLBACK TRANSACTION END | Đáp án: C
+5: Chỉ mục (Index) có thể được tạo trên hầu hết các cột của bảng hoặc khung nhìn, NGOẠI TRỪ các cột thuộc nhóm kiểu dữ liệu nào sau đây? | A: Các kiểu dữ liệu chuỗi ngắn như Char(10), Varchar(50), Nchar(20) | B: Các kiểu dữ liệu ngày tháng như Date, Time, Datetime, Smalldatetime | C: Các kiểu dữ liệu số nguyên như Int, Smallint, Tinyint, Bigint | D: Các kiểu dữ liệu đối tượng lớn như Image, Text, Varchar(max) | Đáp án: D
+6: Trong cấu trúc lưu trữ vật lý của SQL Server, tập tin dữ liệu phụ (Secondary Data File) có phần mở rộng mặc định là gì? | A: Tập tin dữ liệu phụ có phần mở rộng *.ndf | B: Tập tin dữ liệu phụ có phần mở rộng *.trn | C: Tập tin dữ liệu phụ có phần mở rộng *.mdf | D: Tập tin dữ liệu phụ có phần mở rộng *.ldf | Đáp án: A
+7: Trong giao diện SQL Server Management Studio, để mở cửa sổ nhập dữ liệu trực tiếp vào bảng bằng chuột, ta nhấp chuột phải vào tên bảng và chọn mục nào? | A: Chọn chức năng View Dependencies trong thực đơn ngữ cảnh | B: Chọn chức năng New Table trong thực đơn ngữ cảnh của bảng | C: Chọn chức năng Edit Top 200 Rows trong thực đơn ngữ cảnh | D: Chọn chức năng Select Top 1000 Rows trong thực đơn ngữ cảnh | Đáp án: C
+8: Khi gọi một Hàm vô hướng do người dùng tự định nghĩa (ví dụ hàm XEPLOAI) ở bên trong câu lệnh SELECT, quy tắc viết lời gọi hàm bắt buộc là gì? | A: Không được viết dấu ngoặc đơn chứa tham số khi gọi hàm ở trong câu lệnh SELECT | B: Phải đặt dấu @ ngay phía trước tên hàm khi gọi, ví dụ: @XEPLOAI(Diem) | C: Phải đặt từ khóa EXECUTE ngay phía trước tên hàm, ví dụ: EXEC XEPLOAI(Diem) | D: Phải ghi kèm tên chủ sở hữu (schema) phía trước tên hàm, ví dụ: dbo.XEPLOAI(Diem) | Đáp án: D
+9: Thành phần đặc biệt nào trong SQL Server chuyên đảm nhận việc truy vấn và đánh chỉ mục cho các dữ liệu văn bản không có cấu trúc? | A: Dịch vụ phân tích đa chiều Analysis Services | B: Dịch vụ tích hợp dữ liệu Integration Services | C: Dịch vụ tìm kiếm văn bản Full Text Search | D: Dịch vụ báo cáo tổng hợp Reporting Services | Đáp án: C
+10: Đối với các bảng dữ liệu nằm ở máy chủ khác được kết nối thông qua Linked Server, khả năng áp dụng của lệnh DELETE và TRUNCATE như thế nào? | A: Cả hai lệnh DELETE và TRUNCATE đều hoạt động tốt thông qua Linked Server | B: TRUNCATE cho phép áp dụng qua Linked Server, còn DELETE không cho phép | C: Cả hai lệnh DELETE và TRUNCATE đều bị cấm sử dụng thông qua Linked Server | D: DELETE cho phép áp dụng qua Linked Server, còn TRUNCATE không cho phép | Đáp án: D
+11: Khi gọi thực thi một thủ tục lưu trữ bằng lệnh EXEC, nếu thứ tự các đối số truyền vào KHÔNG theo đúng thứ tự các tham số hình thức lúc định nghĩa thì ta phải viết như thế nào? | A: Bắt buộc phải dùng lệnh ALTER PROCEDURE để đảo lại thứ tự tham số trước khi thực hiện lời gọi | B: Hệ thống sẽ tự động sắp xếp lại đúng vị trí dựa theo kiểu dữ liệu nên không cần viết tên tham số | C: Phải đặt toàn bộ các giá trị đối số vào bên trong cặp dấu ngoặc vuông [ ] và cách nhau bằng dấu chấm phẩy | D: Phải ghi rõ tên tham số kèm giá trị theo dạng: @tên_tham_số = giá_trị cho các đối số truyền vào | Đáp án: D
+12: Trong phần thân của một Trigger được định nghĩa cho sự kiện INSERT, UPDATE, hàm kiểm tra IF UPDATE(<tên_cột>) có tác dụng gì? | A: Tự động thực hiện câu lệnh cập nhật giá trị của cột đó tăng thêm 1 đơn vị mà không cần viết câu lệnh UPDATE...SET | B: Kiểm tra xem người dùng đang thực hiện thao tác có thuộc nhóm quyền quản trị viên hệ thống Sysadmin hay không | C: Kiểm tra xem cột đó có đang bị xóa khỏi cấu trúc của bảng thông qua lệnh ALTER TABLE DROP COLUMN hay không | D: Kiểm tra xem câu lệnh vừa kích hoạt Trigger có làm thay đổi (tác động) dữ liệu lên cột được chỉ định hay không (chỉ dùng cho Insert, Update) | Đáp án: D
+13: Trong bài toán viết hàm TACHTEN(@ht nvarchar(30)) để tách lấy phần Tên từ chuỗi Họ và tên đầy đủ, thuật toán trong giáo trình thực hiện như thế nào? | A: Dùng hàm LTRIM và RTRIM để xóa hết tất cả các khoảng trắng nằm ở giữa chuỗi Họ và tên | B: Tìm vị trí khoảng trắng đầu tiên trong chuỗi rồi cắt lấy phần chuỗi nằm phía trước khoảng trắng đó | C: Duyệt từng ký tự từ đầu đến cuối chuỗi để tìm vị trí khoảng trắng cuối cùng (@j), sau đó dùng SUBSTRING(@ht, @j + 1, 10) để lấy tên | D: Dùng hàm LEFT(@ht, 5) để cắt lấy 5 ký tự đầu tiên nằm ở phía bên trái của chuỗi Họ và tên | Đáp án: C
+14: Thủ tục hệ thống nào trong SQL Server được sử dụng để kiểm tra xem tất cả các tiến trình hiện tại đang được thực hiện bởi tài khoản đăng nhập (loginame) nào? | A: Thủ tục hệ thống có tên là sp_who (ví dụ: sp_who @loginame='sa') | B: Thủ tục hệ thống có tên là xp_cmdshell (ví dụ: xp_cmdshell 'dir') | C: Thủ tục hệ thống có tên là sp_helpdb (ví dụ: sp_helpdb 'master') | D: Thủ tục hệ thống có tên là sp_rename (ví dụ: sp_rename 'table') | Đáp án: A
+15: Về mặt quản lý vùng nhớ lưu trữ và hiệu năng thực thi, phát biểu nào sau đây là ĐÚNG khi so sánh giữa DELETE và TRUNCATE TABLE? | A: DELETE thực hiện nhanh hơn và giải phóng hoàn toàn vùng lưu trữ trả lại cho Server | B: Tốc độ của lệnh TRUNCATE sẽ càng chậm dần khi bảng có số lượng bản ghi càng lớn | C: TRUNCATE thực hiện nhanh hơn và giải phóng vùng lưu trữ trả lại cho SQL Server | D: Cả hai lệnh đều giữ nguyên kích thước vùng nhớ của bảng sau khi xóa hết dữ liệu | Đáp án: C
+16: Khi một tài khoản Login hoặc một User mới được tạo ra trong SQL Server, mặc định tài khoản đó sẽ thuộc nhóm quyền (Role) cơ bản nào? | A: Mặc định đều thuộc nhóm quyền Role Sysadmin | B: Mặc định đều thuộc nhóm quyền Role Public | C: Mặc định đều thuộc nhóm quyền Role Db_owner | D: Mặc định đều thuộc nhóm quyền Role Securityadmin | Đáp án: B
+17: Khi một bảng đang được tham chiếu bởi một ràng buộc FOREIGN KEY (kể cả có thiết lập ON DELETE CASCADE), điều gì xảy ra nếu ta chạy lệnh TRUNCATE TABLE trên bảng đó? | A: SQL Server sẽ báo lỗi và không cho phép thực hiện lệnh TRUNCATE TABLE | B: SQL Server sẽ tự động xóa bỏ ràng buộc khóa ngoại rồi xóa sạch bảng cha | C: SQL Server sẽ tự động chuyển các giá trị khóa ngoại ở bảng con thành NULL | D: SQL Server sẽ xóa toàn bộ dữ liệu ở cả bảng cha lẫn bảng con tham chiếu | Đáp án: A
+18: Khi tạo một Hàm trả về giá trị vô hướng (Scalar-valued Function) bằng lệnh CREATE FUNCTION, từ khóa quy định kiểu dữ liệu trả về ở phần đầu hàm được viết như thế nào? | A: Sử dụng từ khóa RETURNS <kiểu_dữ_liệu> (có chữ S ở cuối từ RETURNS) | B: Sử dụng từ khóa RETURN <kiểu_dữ_liệu> (không có chữ S ở cuối từ RETURN) | C: Sử dụng từ khóa OUTPUT <kiểu_dữ_liệu> ngay sau danh sách tham số vào | D: Sử dụng từ khóa EXPORT <kiểu_dữ_liệu> ngay trước từ khóa bắt đầu BEGIN | Đáp án: A
+19: Khi tạo hoặc sửa một thủ tục lưu trữ, nếu ta chỉ định tùy chọn WITH ENCRYPTION trước từ khóa AS thì điều gì sẽ xảy ra? | A: Nội dung mã nguồn của thủ tục sẽ được mã hóa và người dùng khác không thể xem lại được nội dung của thủ tục đó | B: Thủ tục sẽ bắt buộc phải biên dịch lại kế hoạch thực thi mới ở mỗi lần được người dùng gọi thực hiện | C: Thủ tục đó sẽ tự động bị xóa khỏi cơ sở dữ liệu ngay sau khi người dùng ngắt kết nối khỏi SQL Server | D: Toàn bộ dữ liệu trong các bảng mà thủ tục đó truy vấn tới sẽ bị khóa vĩnh viễn không cho phép chỉnh sửa | Đáp án: A
+20: Trong câu lệnh cập nhật dữ liệu UPDATE, nếu không chỉ định mệnh đề điều kiện WHERE thì kết quả thực thi sẽ như thế nào? | A: Toàn bộ các dòng hiện có trong bảng sẽ bị cập nhật theo giá trị mới | B: Hệ thống SQL Server sẽ báo lỗi cú pháp và không cập nhật dòng nào | C: Chỉ có duy nhất dòng dữ liệu cuối cùng trong bảng được cập nhật mới | D: Chỉ có duy nhất dòng dữ liệu đầu tiên trong bảng được cập nhật mới | Đáp án: A
+21: Trong các nhóm quyền ở mức cơ sở dữ liệu (Database Roles), hai nhóm quyền db_datareader và db_datawriter lần lượt cung cấp quyền hạn gì cho User? | A: db_datareader cho quyền đọc dữ liệu ở các bảng; db_datawriter cho quyền ghi, sửa, xóa dữ liệu trên các bảng trong database | B: db_datareader cấm không cho phép đọc dữ liệu; db_datawriter cấm không cho phép ghi dữ liệu vào trong database | C: Cả hai nhóm quyền này đều cung cấp toàn quyền sở hữu tối cao giống hệt như nhóm quyền db_owner trên database | D: db_datareader cho quyền sao lưu cơ sở dữ liệu; db_datawriter cho quyền tạo và xóa cấu trúc các bảng trong database | Đáp án: A
+22: Để tìm ra thông tin của 1 sinh viên có điểm trung bình chung cao nhất ở học kỳ 1 bằng cách sử dụng từ khóa TOP, ta cần kết hợp như thế nào? | A: Dùng SELECT TOP 1 ... GROUP BY ... kết hợp với ORDER BY điểm trung bình chung tăng dần (ASC) | B: Dùng SELECT TOP 1 ... GROUP BY ... kết hợp với ORDER BY điểm trung bình chung giảm dần (DESC) | C: Dùng SELECT TOP 1 ... WHERE MAX(DiemTBC) mà không cần sử dụng mệnh đề GROUP BY | D: Dùng SELECT TOP 100 PERCENT ... HAVING DiemTBC = MAX(DiemTBC) trong câu lệnh | Đáp án: B
+23: Trong các nhóm quyền Database Roles, hai nhóm quyền nào được sử dụng để TỪ CHỐI (cấm) khả năng đọc dữ liệu và khả năng ghi dữ liệu của một User trong Database? | A: Nhóm quyền db_denydatareader và nhóm quyền db_denydatawriter | B: Nhóm quyền db_nodatareader và nhóm quyền db_nodatawriter | C: Nhóm quyền db_stopreader và nhóm quyền db_stopwriter | D: Nhóm quyền db_blockread và nhóm quyền db_blockwrite | Đáp án: A
+24: Để cấp phát một quyền thao tác (permission_name) trên một đối tượng (object_name) cho một người dùng (user_name) bằng câu lệnh T-SQL chuẩn, ta sử dụng lệnh nào? | A: SET PERMISSION <permission_name> ON <object_name> FOR <user_name> | B: ALLOW <user_name> DO <permission_name> AT <object_name> | C: GRANT <permission_name> ON <object_name> TO <user_name> | D: GIVE <permission_name> FOR <object_name> INTO <user_name> | Đáp án: C
+25: Trong kỹ thuật sao lưu cơ sở dữ liệu (Backup Database) của SQL Server, sự khác biệt giữa kiểu Differential Backup và Transaction Log Backup là gì? | A: Differential Backup sao lưu toàn bộ dữ liệu đã thay đổi kể từ lần Full Backup gần nhất; còn Transaction Log Backup chỉ sao lưu các nhật ký thao tác kể từ lần Log Backup trước đó | B: Cả hai kiểu sao lưu này đều có thể sử dụng độc lập để khôi phục toàn bộ cơ sở dữ liệu mới hoàn toàn mà không cần phải có bản Full Backup ban đầu | C: Differential Backup chỉ sao lưu các dữ liệu thay đổi so với lần Differential trước đó; còn Transaction Log Backup sao lưu toàn bộ các bảng hệ thống và bảng người dùng | D: Differential Backup xóa sạch toàn bộ dữ liệu trong cơ sở dữ liệu sau khi sao lưu; còn Transaction Log Backup giữ nguyên kích thước tập tin nhật ký mà không cắt bỏ | Đáp án: A
+26: Lý do nào sau đây giải thích tại sao việc sử dụng Thủ tục lưu trữ (Stored Procedure) lại có tốc độ thực thi nhanh hơn các câu lệnh SQL văn bản thông thường gửi qua mạng? | A: Vì thủ tục lưu trữ tự động xóa bỏ toàn bộ các ràng buộc khóa ngoại và trigger trước khi thực hiện câu lệnh truy vấn | B: Vì thủ tục lưu trữ được xử lý hoàn toàn bằng bộ vi xử lý của máy khách (Client) mà không cần gửi yêu cầu lên máy chủ (Server) | C: Vì thủ tục lưu trữ không cần kiểm tra quyền truy cập (Permission) của người dùng khi thao tác trên các bảng dữ liệu | D: Vì thủ tục đã được kiểm tra cú pháp, phân tích tối ưu và tạo sẵn kế hoạch thực thi ngay từ lần biên dịch đầu tiên để tái sử dụng | Đáp án: D
+27: Trong SQL Server, mệnh đề COMPUTE ... BY <tên_cột> đặt ở cuối câu lệnh SELECT có tác dụng gì và yêu cầu đi kèm nào? | A: Xóa bỏ các nhóm dữ liệu có tổng bằng không và bắt buộc phải đi kèm mệnh đề HAVING | B: Sắp xếp lại thứ tự vật lý của bảng dữ liệu gốc và bắt buộc phải đi kèm từ khóa DISTINCT | C: Tạo một bảng dữ liệu mới lưu trữ kết quả thống kê và bắt buộc phải đi kèm mệnh đề INTO | D: Tạo dòng thống kê dữ liệu theo từng nhóm ở kết quả và bắt buộc phải đi kèm mệnh đề ORDER BY cột đó | Đáp án: D
+28: Khi định nghĩa một Thủ tục lưu trữ (Stored Procedure), số lượng tham số tối đa có thể khai báo và dung lượng tối đa của mỗi thủ tục là bao nhiêu? | A: Tối đa 1024 tham số và dung lượng tối đa của mỗi thủ tục là 64 MB | B: Tối đa 32 tham số và dung lượng tối đa của mỗi thủ tục là 2 GB | C: Tối đa 16 tham số và dung lượng tối đa của mỗi thủ tục là 900 byte | D: Tối đa 2100 tham số và dung lượng tối đa của mỗi thủ tục là 128 MB | Đáp án: D
+29: Khi sử dụng câu lệnh INSERT INTO ... SELECT ... để chèn dữ liệu lấy từ bảng khác vào bảng đích, yêu cầu bắt buộc đối với kết quả của lệnh SELECT là gì? | A: Số cột phải bằng với số cột cần nhập và tương thích về kiểu dữ liệu | B: Tên các cột trong bảng nguồn phải giống hệt tên cột trong bảng đích | C: Câu lệnh SELECT bắt buộc phải sử dụng mệnh đề phân nhóm GROUP BY | D: Bảng nguồn bắt buộc phải có số lượng dòng ít hơn 100 dòng dữ liệu | Đáp án: A
+30: Khi một thủ tục lưu trữ có sử dụng tham số đầu ra (tham số xuất để trả giá trị về cho biến ở lời gọi), ta phải dùng từ khóa nào khi khai báo tham số và khi gọi thủ tục? | A: Thêm từ khóa RETURN sau kiểu dữ liệu lúc khai báo và thêm từ khóa GET sau tên biến ở trong lời gọi thủ tục | B: Thêm ký hiệu hai dấu @@ trước tên tham số lúc khai báo và không cần ghi gì thêm ở trong lời gọi thủ tục | C: Thêm từ khóa OUTPUT (hoặc OUT) sau kiểu dữ liệu lúc khai báo và thêm OUTPUT (hoặc OUT) sau tên biến lúc gọi | D: Thêm từ khóa EXPORT sau kiểu dữ liệu lúc khai báo và thêm từ khóa IMPORT sau tên biến ở trong lời gọi | Đáp án: C
+31: Trong các nhóm quyền ở mức máy chủ (Server Roles), nhóm quyền nào cho phép tài khoản được phép tạo mới và sửa đổi cấu trúc các Database trên Server? | A: Nhóm quyền Server Role có tên là processadmin (Process Administrators) | B: Nhóm quyền Server Role có tên là diskadmin (Disk Administrators) | C: Nhóm quyền Server Role có tên là dbcreator (Database Creators) | D: Nhóm quyền Server Role có tên là bulkadmin (Bulk Insert Administrators) | Đáp án: C
+32: Khi cài đặt hệ quản trị SQL Server, hệ thống mặc định tạo sẵn một tài khoản quản trị viên tối cao có toàn quyền trên hệ thống. Tên của tài khoản đó và nhóm quyền Server Role cao nhất là gì? | A: Tài khoản mặc định là SA (System Administrator) thuộc nhóm quyền cao nhất là Sysadmin | B: Tài khoản mặc định là DBO (Database Owner) thuộc nhóm quyền cao nhất là Dbcreator | C: Tài khoản mặc định là GUEST (Guest Account) thuộc nhóm quyền cao nhất là Public | D: Tài khoản mặc định là ADMIN (Root Admin) thuộc nhóm quyền cao nhất là Diskadmin | Đáp án: A
+33: Theo tài liệu giáo trình, công thức chuẩn để tính Điểm trung bình chung (DiemTBC) theo tín chỉ (đơn vị học trình Sodvht) cho mỗi sinh viên trong câu lệnh GROUP BY là gì? | A: SUM(DiemHP * Sodvht) / SUM(Sodvht) | B: MAX(DiemHP * Sodvht) / MIN(Sodvht) | C: SUM(DiemHP) / COUNT(MaHP) * SUM(Sodvht) | D: AVG(DiemHP * Sodvht) / COUNT(Sodvht) | Đáp án: A
+34: Khi thực hiện phép kết nối ngoài trái Nganh LEFT JOIN Sinhvien ON Nganh.manganh = Sinhvien.manganh, tập kết quả trả về sẽ bao gồm những dữ liệu nào? | A: Chỉ những ngành đã có sinh viên theo học, các ngành chưa có sinh viên đăng ký học sẽ bị loại bỏ hoàn toàn | B: Tất cả các dòng của bảng Nganh (bên trái), nếu ngành nào chưa có sinh viên học thì các cột phía Sinhvien sẽ nhận giá trị NULL | C: Tất cả các dòng của bảng Sinhvien (bên phải), các ngành không có sinh viên học sẽ không được hiển thị | D: Chỉ hiển thị duy nhất những dòng dữ liệu bị lỗi khóa ngoại giữa hai bảng Nganh và bảng Sinhvien | Đáp án: B
+35: Điểm khác biệt cơ bản về mặt phạm vi xóa dữ liệu giữa hai câu lệnh DELETE và TRUNCATE TABLE trong SQL Server là gì? | A: DELETE xóa cả cấu trúc bảng dữ liệu, còn TRUNCATE chỉ xóa dữ liệu bên trong bảng | B: TRUNCATE có thể dùng WHERE để xóa từng dòng, còn DELETE luôn xóa toàn bộ bảng | C: DELETE có thể dùng WHERE để xóa có điều kiện, còn TRUNCATE luôn xóa toàn bộ bảng | D: TRUNCATE chỉ xóa được tối đa 200 dòng, còn DELETE xóa được không giới hạn dòng | Đáp án: C
+36: Nếu một bảng không có chỉ mục (Index), khi thực hiện tìm kiếm một dòng dữ liệu, SQL Server sẽ phải thực hiện thao tác nào gây ảnh hưởng xấu đến hiệu suất? | A: Thực hiện thao tác quét qua toàn bộ bảng (Table Scan) | B: Thực hiện thao tác biên dịch lại toàn bộ thủ tục (Recompile) | C: Thực hiện thao tác tìm kiếm nhị phân trên cây (Index Seek) | D: Thực hiện thao tác khóa toàn bộ cơ sở dữ liệu (Database Lock) | Đáp án: A
+37: Thủ tục lưu trữ hệ thống (System Stored Procedure) trong SQL Server thường được lưu trong CSDL nào và tên của nó bắt đầu bằng tiếp đầu ngữ gì? | A: Được lưu trữ trong CSDL Master và tên bắt đầu bằng tiếp đầu ngữ sp_ | B: Được lưu trữ trong CSDL Msdb và tên bắt đầu bằng tiếp đầu ngữ fn_ | C: Được lưu trữ trong CSDL Model và tên bắt đầu bằng tiếp đầu ngữ usp_ | D: Được lưu trữ trong CSDL Tempdb và tên bắt đầu bằng tiếp đầu ngữ xp_ | Đáp án: A
+38: Để cập nhật giá trị cho một cột theo nhiều trường hợp điều kiện khác nhau ngay trong một câu lệnh UPDATE, ta kết hợp sử dụng cấu trúc nào sau từ khóa SET tên_cột =? | A: Sử dụng cấu trúc rẽ nhánh CASE WHEN ... THEN ... ELSE ... END | B: Sử dụng cấu trúc vòng lặp WHILE ... BEGIN ... BREAK ... END | C: Sử dụng cấu trúc khai báo biến cục bộ DECLARE @bien INT | D: Sử dụng cấu trúc thủ tục lưu trữ CREATE PROCEDURE ... AS | Đáp án: A
+39: Việc lưu trữ dữ liệu của bảng có thiết lập khóa chỉ mục (Index) trong SQL Server được thực hiện theo cấu trúc dữ liệu nào nhằm tăng tốc độ truy xuất? | A: Lưu trữ theo cấu trúc ngăn xếp vào sau ra trước | B: Lưu trữ theo cấu trúc mảng hai chiều tĩnh tuần tự | C: Lưu trữ theo cấu trúc danh sách liên kết đơn vòng | D: Lưu trữ theo cấu trúc cây cân bằng (B-Tree index) | Đáp án: D
+40: Loại thủ tục lưu trữ nào sử dụng các chương trình ngoại vi đã được biên dịch thành thư viện liên kết động DLL (ví dụ như xp_sendmail, xp_cmdshell)? | A: Thủ tục lưu trữ cục bộ Local Stored Procedure (bắt đầu bằng usp_) | B: Thủ tục lưu trữ mở rộng Extended Stored Procedure (bắt đầu bằng xp_) | C: Thủ tục lưu trữ từ xa Remote Stored Procedure (gọi từ Server khác) | D: Thủ tục lưu trữ tạm thời Temporary Stored Procedure (lưu trên Tempdb) | Đáp án: B
+41: Khi sử dụng câu lệnh INSERT INTO để nhập một chuỗi ký tự tiếng Việt có dấu vào cột kiểu NVARCHAR, ta cần đặt ký tự nào ngay trước cặp dấu nháy đơn chứa chuỗi? | A: Đặt ký tự chữ V viết hoa ngay trước dấu nháy đơn (ví dụ V'Toán') | B: Đặt ký tự chữ N viết hoa ngay trước dấu nháy đơn (ví dụ N'Toán') | C: Đặt ký tự dấu @ ngay trước cặp dấu nháy đơn (ví dụ @'Toán') | D: Đặt ký tự chữ U viết hoa ngay trước dấu nháy đơn (ví dụ U'Toán') | Đáp án: B
+42: Trong bài toán viết Trigger Trg_SINHVIEN_UPDATE để tự động cập nhật lại cột Siso trong bảng DMLOP khi một sinh viên chuyển từ lớp cũ sang lớp mới (sửa cột MaLop), ta phải xử lý như thế nào? | A: Đặt lại toàn bộ cột Siso của tất cả các lớp trong bảng DMLOP về giá trị 0 rồi yêu cầu người dùng tự nhập lại bằng tay | B: Chỉ cần tăng Siso lên 1 ở lớp mới thông qua bảng INSERTED mà không cần thay đổi Siso của lớp cũ trong bảng DELETED | C: Giảm Siso đi 1 ở lớp cũ (kết nối DMLOP với bảng DELETED) và tăng Siso lên 1 ở lớp mới (kết nối DMLOP với bảng INSERTED) | D: Tăng Siso lên 1 ở lớp cũ (kết nối DMLOP với bảng DELETED) và giảm Siso đi 1 ở lớp mới (kết nối DMLOP với bảng INSERTED) | Đáp án: C
+43: Điểm khác biệt cơ bản nhất giữa đối tượng Hàm (Function) và Thủ tục lưu trữ (Stored Procedure) trong SQL Server là gì? | A: Hàm luôn bắt buộc phải trả về một giá trị (kiểu vô hướng hoặc kiểu bảng) thông qua lệnh RETURN và có thể dùng trực tiếp trong câu lệnh SELECT | B: Thủ tục lưu trữ chỉ được phép chứa câu lệnh SELECT, còn Hàm được phép thực hiện các lệnh INSERT, UPDATE, DELETE trên các bảng thật | C: Hàm được gọi thực thi độc lập bằng từ khóa EXECUTE, còn Thủ tục lưu trữ bắt buộc phải nhúng vào trong mệnh đề WHERE của lệnh SELECT | D: Thủ tục lưu trữ không được phép nhận tham số đầu vào, còn Hàm cho phép khai báo tối đa 5000 tham số đầu vào và đầu ra | Đáp án: A
+44: Trong hệ thống bảo mật của SQL Server, sự khác biệt về vai trò giữa tài khoản Login (System User) và tài khoản User (Database User) là gì? | A: User dùng để đăng nhập vào hệ điều hành Windows; còn Login chỉ dùng để phân quyền đọc dữ liệu trên một bảng duy nhất | B: Mỗi một tài khoản Login chỉ được phép ánh xạ với duy nhất một tài khoản User trên toàn bộ hệ thống máy chủ SQL Server | C: Tài khoản User có quyền cao hơn tài khoản Login và có thể tự động xóa bỏ tài khoản quản trị viên SA của hệ thống | D: Login dùng để xác thực đăng nhập ở mức Server; còn User gắn với một Login để cấp quyền truy cập và thao tác trên một Database cụ thể | Đáp án: D
+45: Theo giáo trình, SQL Server triển khai hệ thống bảo mật thông qua 4 mức bảo mật từ ngoài vào trong bao gồm những mức nào? | A: Mức Mạng Internet -> Mức Trình duyệt Web -> Mức Giao thức TCP/IP -> Mức Tập tin vật lý | B: Mức Phần cứng CPU -> Mức Bộ nhớ RAM -> Mức Ổ đĩa cứng -> Mức Câu lệnh truy vấn SELECT | C: Mức Máy khách Client -> Mức Cáp mạng LAN -> Mức Công cụ SSMS -> Mức Bảng tạm Tempdb | D: Mức Hệ điều hành -> Mức SQL Server -> Mức Database -> Mức Đối tượng (bảng, view, thủ tục,...) | Đáp án: D
+46: Trong mô hình Client/Server của SQL Server, nhóm phương thức kết nối nào sau đây được hỗ trợ để các ứng dụng máy trạm giao tiếp với máy chủ? | A: Phương thức HTML, CSS, XML và JSON | B: Phương thức OLE DB, ODBC và DB-Library | C: Phương thức HTTP, FTP, SMTP và POP3 | D: Phương thức BIOS, CMOS, UEFI và SATA | Đáp án: B
+47: Loại chỉ mục nào dùng để lưu trữ và sắp xếp dữ liệu vật lý trong bảng dựa trên giá trị khóa, và được tự động tạo ra khi ta định nghĩa khóa chính (Primary Key)? | A: Loại chỉ mục toàn văn bản Full-Text Index | B: Loại chỉ mục phi gom cụm Nonclustered Index | C: Loại chỉ mục không gian tọa độ Spatial Index | D: Loại chỉ mục gom cụm có tên là Clustered Index | Đáp án: D
+48: Khi nào ta cần sử dụng tùy chọn WITH RECOMPILE trong định nghĩa hoặc chỉnh sửa một Thủ tục lưu trữ (Stored Procedure)? | A: Khi muốn thủ tục được phân tích và biên dịch lại kế hoạch thực thi mới mỗi khi được gọi (ví dụ khi cấu trúc chỉ mục của bảng thay đổi) | B: Khi muốn xóa bỏ vĩnh viễn thủ tục lưu trữ đó ra khỏi cơ sở dữ liệu hệ thống Master và cơ sở dữ liệu người dùng | C: Khi muốn chuyển đổi thủ tục lưu trữ đó thành một hàm trả về giá trị kiểu bảng (Table-valued Function) | D: Khi muốn giấu kín mã nguồn bên trong của thủ tục để không cho các lập trình viên khác đọc được thuật toán xử lý | Đáp án: A
+49: Khi lưu trữ vật lý một cơ sở dữ liệu trong SQL Server, tập tin dữ liệu chính (Primary Data File) luôn có phần mở rộng mặc định là gì? | A: Tập tin dữ liệu chính có phần mở rộng *.ldf | B: Tập tin dữ liệu chính có phần mở rộng *.bak | C: Tập tin dữ liệu chính có phần mở rộng *.mdf | D: Tập tin dữ liệu chính có phần mở rộng *.ndf | Đáp án: C
+50: Trong các loại phép kết nối bảng của SQL Server, phép kết nối bằng (Equi Join) và phép kết nối tự nhiên (Natural Join) khác nhau ở điểm nào? | A: Natural Join kết nối các bảng không có khóa ngoại, còn Equi Join chỉ kết nối dựa trên phép so sánh lớn hơn | B: Equi Join hiển thị tất cả các cột (kể cả cột chung lặp lại 2 lần), còn Natural Join chỉ giữ lại một trong hai cột chung | C: Equi Join giữ lại cả các dòng dữ liệu NULL không khớp, còn Natural Join loại bỏ các dòng dữ liệu khớp nhau | D: Natural Join nhân số dòng của hai bảng với nhau (tích Đề-các), còn Equi Join cộng số dòng của hai bảng | Đáp án: B`;
+
+    const DE_3_RAW = `1: Kiểu dữ liệu Bit trong hệ quản trị cơ sở dữ liệu SQL Server cho phép một trường dữ liệu nhận các giá trị nào (ngoài giá trị NULL)? | A: Chỉ nhận các giá trị số thực dấu phẩy động | B: Chỉ nhận một trong hai giá trị là 0 hoặc 1 | C: Nhận các ký tự chữ cái từ A cho đến Z | D: Nhận các giá trị nguyên từ 0 cho đến 255 | Đáp án: B
+2: Trong bài toán đọc điểm có 1 chữ số thập phân (ví dụ 7.5 đọc là 'Bảy phẩy Năm'), biểu thức nào được dùng để tách lấy phần nguyên @pn và chữ số phần thập phân @ptp từ biến @Diemtp? | A: SET @pn = ABS(@Diemtp) và SET @ptp = SQRT(@Diemtp) % 10 | B: SET @pn = ROUND(@Diemtp, 0) và SET @ptp = @Diemtp - @pn | C: SET @pn = CEILING(@Diemtp) và SET @ptp = @Diemtp / 10 | D: SET @pn = FLOOR(@Diemtp) và SET @ptp = (@Diemtp * 10) % 10 | Đáp án: D
+3: Trong một bảng dữ liệu (Table) của cơ sở dữ liệu quan hệ, mỗi một hàng dữ liệu (Row) còn được gọi bằng thuật ngữ chuyên môn nào sau đây? | A: Được gọi là một miền giá trị (Domain) | B: Được gọi là một thuộc tính đơn (Attribute) | C: Được gọi là một bản ghi dữ liệu (Record) | D: Được gọi là một trường dữ liệu (Field) | Đáp án: C
+4: Nếu ta tạo một chỉ mục duy nhất (UNIQUE INDEX) dựa trên tổ hợp hai cột Holot và Ten của bảng Sinhvien, quy tắc duy nhất sẽ được kiểm tra như thế nào? | A: Giá trị kết hợp của cả hai cột phải là duy nhất, nhưng từng cột riêng rẽ vẫn có thể trùng nhau | B: Giá trị trên cột Holot phải hoàn toàn duy nhất và giá trị trên cột Ten cũng phải duy nhất | C: Cả hai cột đều được phép nhập các bộ giá trị hoàn toàn giống hệt nhau nhiều lần | D: Chỉ có cột đứng đầu tiên là Holot được kiểm tra tính duy nhất, cột Ten không được kiểm tra | Đáp án: A
+5: Trong SQL Server, kiểu dữ liệu không gian nào được sử dụng để biểu diễn thông tin các đối tượng hình học trong hệ tọa độ phẳng Euclide? | A: Sử dụng kiểu dữ liệu đánh dấu Timestamp | B: Sử dụng kiểu dữ liệu không gian Geometry | C: Sử dụng kiểu dữ liệu cấu trúc dạng XML | D: Sử dụng kiểu dữ liệu không gian Geography | Đáp án: B
+6: Để xóa một chỉ mục có tên id_masv đã được tạo trên bảng Sinhvien, ta sử dụng cú pháp câu lệnh nào sau đây? | A: REMOVE INDEX id_masv IN Sinhvien | B: DROP INDEX id_masv ON Sinhvien | C: DELETE INDEX id_masv FROM Sinhvien | D: ALTER TABLE Sinhvien DROP id_masv | Đáp án: B
+7: Khi muốn thêm một ràng buộc giá trị mặc định DEFAULT cho một cột đã có sẵn trong bảng thông qua lệnh ALTER TABLE, ta dùng cú pháp nào? | A: ALTER TABLE <tên_bảng> SET DEFAULT (<giá_trị>) INTO COLUMN <tên_cột> | B: UPDATE TABLE <tên_bảng> MODIFY <tên_cột> ADD DEFAULT (<giá_trị>) | C: CREATE DEFAULT <tên_rb> ON <tên_bảng>(<tên_cột>) VALUES (<giá_trị>) | D: ALTER TABLE <tên_bảng> ADD CONSTRAINT <tên_rb> DEFAULT (<giá_trị>) FOR <tên_cột> | Đáp án: D
+8: Trong lập trình với Con trỏ (Cursor), tại sao sau khi đã đóng con trỏ bằng lệnh CLOSE <tên_cursor> ta cần phải thực hiện thêm lệnh DEALLOCATE <tên_cursor>? | A: Để lưu vĩnh viễn kết quả của con trỏ thành một bảng dữ liệu vật lý mới ở trong cơ sở dữ liệu Master | B: Để mở lại con trỏ đó một lần nữa và duyệt ngược từ dòng cuối cùng trở về dòng đầu tiên của tập kết quả | C: Để xóa bỏ hoàn toàn tham chiếu của con trỏ và giải phóng vùng nhớ tài nguyên mà hệ thống đã cấp phát cho con trỏ đó | D: Để tự động quay lui (Rollback) tất cả các thao tác cập nhật dữ liệu mà con trỏ đã thực hiện ở trong vòng lặp WHILE | Đáp án: C
+9: Kiểu dữ liệu Nvarchar(n) dùng để lưu trữ xâu ký tự theo bảng mã Unicode có độ dài tối đa của tham số n là bao nhiêu ký tự? | A: Độ dài tối đa của tham số n là 4000 ký tự | B: Độ dài tối đa của tham số n là 1000 ký tự | C: Độ dài tối đa của tham số n là 2000 ký tự | D: Độ dài tối đa của tham số n là 8000 ký tự | Đáp án: A
+10: Cơ sở dữ liệu hệ thống nào được dịch vụ SQL Server Agent sử dụng để hoạch định các báo động và lên lịch cho các công việc cần làm (schedule alerts and jobs)? | A: Cơ sở dữ liệu hệ thống có tên là Master | B: Cơ sở dữ liệu hệ thống có tên là Model | C: Cơ sở dữ liệu hệ thống có tên là Msdb | D: Cơ sở dữ liệu hệ thống có tên là Tempdb | Đáp án: C
+11: Trong nhóm kiểu dữ liệu số nguyên của SQL Server, kiểu dữ liệu Smallint có phạm vi biểu diễn giá trị nằm trong khoảng nào sau đây? | A: Nằm trong khoảng từ -32,768 đến 32,767 | B: Nằm trong khoảng từ -1000 cho đến +1000 | C: Nằm trong khoảng từ -2 tỷ cho đến +2 tỷ | D: Nằm trong khoảng giá trị từ 0 cho đến 255 | Đáp án: A
+12: Ràng buộc DEFAULT sẽ phát huy tác dụng gán giá trị mặc định cho cột trong trường hợp thao tác nào sau đây? | A: Khi thực hiện lệnh DELETE xóa bản ghi khỏi bảng mà không chỉ định điều kiện lọc trong WHERE | B: Khi người dùng nhập trực tiếp một giá trị cụ thể khác rỗng vào cột đó trong câu lệnh INSERT | C: Khi thực hiện lệnh SELECT truy vấn dữ liệu mà cột đó đang có giá trị lớn hơn mức trung bình | D: Khi thực hiện lệnh INSERT thêm bản ghi mới mà người dùng bỏ qua không nhập giá trị cho cột đó | Đáp án: D
+13: Hàm xử lý chuỗi nào trong SQL Server dùng để trả về mã số nguyên trong bảng mã ASCII của ký tự đầu tiên trong biểu thức chuỗi truyền vào? | A: Hàm đổi sang chữ in hoa UPPER(str) | B: Hàm đổi sang chữ thường LOWER(str) | C: Hàm lấy mã ký tự ASCII(ch) | D: Hàm chuyển mã thành ký tự CHAR(n) | Đáp án: C
+14: Khi tạo Hàm trả về một bảng dữ liệu (Table-valued Function), kiểu dữ liệu khai báo sau từ khóa RETURNS ở phần tiêu đề hàm là từ khóa gì? | A: Sử dụng từ khóa RETURNS VIEW | B: Sử dụng từ khóa RETURNS TABLE | C: Sử dụng từ khóa RETURNS DATABASE | D: Sử dụng từ khóa RETURNS CURSOR | Đáp án: B
+15: Cơ sở dữ liệu hệ thống nào đóng vai trò như một khuôn mẫu (template) để SQL Server sao chép toàn bộ cấu trúc đối tượng sang một cơ sở dữ liệu mới được tạo? | A: Cơ sở dữ liệu hệ thống có tên là Model | B: Cơ sở dữ liệu hệ thống có tên là Tempdb | C: Cơ sở dữ liệu hệ thống có tên là Msdb | D: Cơ sở dữ liệu hệ thống có tên là Master | Đáp án: A
+16: Đối tượng Con trỏ (Cursor) trong lập trình cơ sở dữ liệu SQL Server được định nghĩa và sử dụng nhằm mục đích gì? | A: Tự động sao lưu toàn bộ cơ sở dữ liệu ra ổ đĩa cứng bên ngoài mỗi khi người dùng thực hiện câu lệnh INSERT | B: Ánh xạ đến một tập kết quả truy vấn SELECT, cho phép duyệt tuần tự từng dòng dữ liệu và đọc/xử lý giá trị của từng dòng một | C: Tăng tốc độ truy vấn dữ liệu gấp hàng ngàn lần bằng cách gom tất cả các bảng dữ liệu lại thành một khối duy nhất | D: Thay thế hoàn toàn cho các ràng buộc khóa chính Primary Key và khóa ngoại Foreign Key trong thiết kế bảng | Đáp án: B
+17: Cơ sở dữ liệu hệ thống nào trong SQL Server dùng để lưu trữ thông tin tài khoản đăng nhập (login account), cấu hình hệ thống và thông tin quản trị các CSDL? | A: Cơ sở dữ liệu hệ thống có tên là Msdb | B: Cơ sở dữ liệu hệ thống có tên là Model | C: Cơ sở dữ liệu hệ thống có tên là Master | D: Cơ sở dữ liệu hệ thống có tên là Tempdb | Đáp án: C
+18: Trong cửa sổ soạn thảo truy vấn của SQL Server Management Studio, phím tắt nào trên bàn phím được dùng để thực thi (Execute) đoạn câu lệnh đang được bôi đen? | A: Nhấn phím chức năng F12 trên bàn phím | B: Nhấn phím chức năng F5 trên bàn phím | C: Nhấn phím chức năng F1 trên bàn phím | D: Nhấn phím chức năng F9 trên bàn phím | Đáp án: B
+19: Trong câu lệnh SQL, để đánh dấu phần chú thích trên một dòng đơn và chú thích cho một đoạn lệnh ghép nhiều dòng, SQL Server sử dụng các ký hiệu nào? | A: Dùng dấu nháy đơn (') cho dòng đơn và cặp dấu ngoặc nhọn ({ ... }) cho đoạn lệnh | B: Dùng dấu hai gạch ngang (--) cho dòng đơn và cặp dấu (/* ... */) cho đoạn lệnh | C: Dùng dấu thăng (#) cho dòng đơn và cặp dấu nháy kép (" ... ") cho đoạn lệnh | D: Dùng dấu hai gạch chéo (//) cho dòng đơn và cặp dấu (<!-- ... -->) cho đoạn lệnh | Đáp án: B
+20: Trong cơ sở dữ liệu Quản lý bán hàng, bảng CHITIETHD có khóa chính gồm tổ hợp hai cột (MaHD, MaH). Điều này có ý nghĩa thực tế là gì? | A: Mỗi hóa đơn chỉ được phép bán duy nhất một mặt hàng và mỗi mặt hàng chỉ được phép bán một lần duy nhất | B: Giá trị của cột MaHD và cột MaH bắt buộc phải giống hệt nhau trên từng dòng dữ liệu của bảng chi tiết | C: Cột MaHD được phép nhận giá trị rỗng NULL nhưng cột MaH thì bắt buộc phải có giá trị khác rỗng | D: Trong cùng một hóa đơn không được lặp lại cùng một mã hàng hai lần, nhưng một mã hàng có thể xuất hiện ở nhiều hóa đơn khác nhau | Đáp án: D
+21: Cú pháp câu lệnh T-SQL nào sau đây dùng để tạo một chỉ mục có tên id_masv cho cột masv trên bảng Sinhvien? | A: CREATE INDEX id_masv ON Sinhvien(masv) | B: CREATE INDEX Sinhvien ON id_masv(masv) | C: MAKE INDEX id_masv FOR Sinhvien.masv | D: ADD INDEX id_masv TO TABLE Sinhvien(masv) | Đáp án: A
+22: Kiểu dữ liệu Timestamp lưu trữ dạng số nhị phân duy nhất do hệ thống SQL Server tự động sinh ra có kích thước là bao nhiêu byte? | A: Có kích thước lưu trữ cố định là 4 byte | B: Có kích thước lưu trữ cố định là 8 byte | C: Có kích thước lưu trữ cố định là 16 byte | D: Có kích thước lưu trữ cố định là 2 byte | Đáp án: B
+23: Trong câu lệnh UPDATE Hocphan SET sotc = 2 FROM Khoa WHERE Khoa.makhoa = Hocphan.makhoa AND tenkhoa = N'Toán', mệnh đề FROM Khoa có vai trò gì? | A: Cung cấp bảng liên quan để kiểm tra điều kiện cập nhật dựa trên cột của bảng khác ngoài bảng đang cập nhật | B: Xóa bỏ các dòng dữ liệu trong bảng Khoa trước khi tiến hành cập nhật số tín chỉ cho bảng Hocphan | C: Chỉ định rằng dữ liệu sau khi cập nhật xong sẽ được chuyển toàn bộ sang lưu trữ ở trong bảng Khoa | D: Tạo ra một bảng mới có tên là Khoa chứa kết quả của các học phần đã được đổi số tín chỉ thành 2 | Đáp án: A
+24: Loại chỉ mục nào có cấu trúc tách biệt với bản ghi dữ liệu vật lý trong bảng, trong đó mỗi mục chỉ chứa giá trị cột khóa kèm theo một con trỏ trỏ tới dòng dữ liệu tương ứng? | A: Loại chỉ mục khóa chính tự động Primary Index | B: Loại chỉ mục phi gom cụm Nonclustered Index | C: Loại chỉ mục ràng buộc mặc định Default Index | D: Loại chỉ mục gom cụm vật lý Clustered Index | Đáp án: B
+25: Trong một bảng dữ liệu (Table) của cơ sở dữ liệu quan hệ, mỗi một cột (Column) còn được gọi bằng thuật ngữ chuyên môn nào sau đây? | A: Được gọi là một tập thực thể (Entity Set) | B: Được gọi là một mối quan hệ (Relationship) | C: Được gọi là một bản ghi dữ liệu (Record) | D: Được gọi là một trường dữ liệu (Field) | Đáp án: D
+26: Để lưu trữ dữ liệu chuỗi có hỗ trợ tiếng Việt có dấu (bảng mã Unicode) với độ dài thay đổi theo dữ liệu thực tế, ta nên chọn kiểu dữ liệu nào? | A: Chọn kiểu dữ liệu chuỗi ký tự Char(n) | B: Chọn kiểu dữ liệu chuỗi ký tự Nvarchar(n) | C: Chọn kiểu dữ liệu nhị phân Varbinary(n) | D: Chọn kiểu dữ liệu chuỗi ký tự Varchar(n) | Đáp án: B
+27: Trình tự 6 bước chuẩn khi sử dụng Con trỏ (Cursor) trong lập trình T-SQL theo đúng thứ tự từ lúc bắt đầu đến khi kết thúc là gì? | A: CREATE Cursor -> BEGIN -> SELECT INTO -> Kiểm tra @@ERROR trong WHILE -> COMMIT -> DROP Cursor | B: DECLARE Cursor -> OPEN -> FETCH NEXT INTO -> Kiểm tra @@FETCH_STATUS trong WHILE -> CLOSE -> DEALLOCATE | C: DECLARE Cursor -> FETCH NEXT -> OPEN -> Kiểm tra @@FETCH_STATUS trong IF -> CLOSE -> DELETE Cursor | D: OPEN Cursor -> DECLARE -> FETCH NEXT INTO -> Kiểm tra @@ROWCOUNT trong WHILE -> DEALLOCATE -> CLOSE | Đáp án: B
+28: Trong nhóm kiểu dữ liệu số nguyên của SQL Server, kiểu dữ liệu Tinyint có phạm vi biểu diễn giá trị nằm trong khoảng nào sau đây? | A: Nằm trong khoảng từ 0 cho đến 65,535 | B: Nằm trong khoảng từ -128 cho đến +127 | C: Nằm trong khoảng giá trị từ 0 cho đến 255 | D: Nằm trong khoảng từ -32,768 đến 32,767 | Đáp án: C
+29: Kiểu dữ liệu nào trong SQL Server có thể lưu trữ nhiều loại dữ liệu có kiểu khác nhau (như int, binary, char) trong cùng một cột của bảng? | A: Kiểu dữ liệu định danh duy nhất Uniqueidentifier | B: Kiểu dữ liệu văn bản có cấu trúc dạng XML | C: Kiểu dữ liệu đánh dấu thời gian Timestamp | D: Kiểu dữ liệu đa năng có tên là Sql_variant | Đáp án: D
+30: Cơ sở dữ liệu hệ thống nào trong SQL Server chuyên chứa các bảng tạm và các thủ tục lưu trữ tạm thời nhằm phục vụ cho các phiên làm việc của người dùng? | A: Cơ sở dữ liệu hệ thống có tên là Model | B: Cơ sở dữ liệu hệ thống có tên là Msdb | C: Cơ sở dữ liệu hệ thống có tên là Master | D: Cơ sở dữ liệu hệ thống có tên là Tempdb | Đáp án: D
+31: Trong bài toán cập nhật Mã thẻ sinh viên theo công thức: MaThe = Năm nhập học (2 chữ số cuối) + Mã Ngành + Số thứ tự (3 chữ số), biểu thức ghép chuỗi nào sau đây là ĐÚNG? | A: LEFT(@NamNhapHoc, 2) + LTRIM(@MaNganh) | B: RIGHT(@NamNhapHoc,2)+RTRIM(@MaNganh)+RIGHT('000'+LTRIM(STR(@i)), 3) | C: SUBSTRING(@NamNhapHoc, 1, 2) + @MaNganh + STR(@i, 3) | D: YEAR(@NamNhapHoc) + COUNT(@MaNganh) + CONVERT(char(3), @i) | Đáp án: B
+32: Trong vòng lặp duyệt Con trỏ (Cursor), để cập nhật dữ liệu ngay tại dòng hiện hành mà con trỏ đang đứng mà không cần viết điều kiện khóa chính, ta dùng mệnh đề WHERE nào? | A: Sử dụng mệnh đề: WHERE POSITION = @@FETCH_STATUS | B: Sử dụng mệnh đề: WHERE ROW_NUMBER = <tên_con_trỏ> | C: Sử dụng mệnh đề: WHERE CURRENT OF <tên_con_trỏ> | D: Sử dụng mệnh đề: WHERE CURSOR_ROW IS CURRENT | Đáp án: C
+33: Khi duyệt dữ liệu bằng Con trỏ (Cursor), giá trị của biến hệ thống @@FETCH_STATUS cho biết điều gì sau mỗi lệnh FETCH NEXT? | A: Trả về tổng số lượng các dòng dữ liệu hiện đang có ở bên trong tập kết quả của con trỏ vừa mới mở | B: Bằng 0 nếu truy cập đọc dòng thành công; khác 0 (ví dụ -1) nếu không thành công (đã vượt qua dòng cuối cùng của tập kết quả) | C: Trả về mã số lỗi phần cứng của ổ đĩa máy chủ khi con trỏ thực hiện câu lệnh cập nhật UPDATE dữ liệu | D: Bằng 1 nếu truy cập đọc dòng thành công; bằng 0 nếu con trỏ đã duyệt đến vị trí dòng cuối cùng của danh sách | Đáp án: B
+34: Sự khác biệt cơ bản giữa kiểu dữ liệu Char(n) và Varchar(n) trong hệ quản trị cơ sở dữ liệu SQL Server là gì? | A: Char có độ dài thay đổi còn Varchar cố định | B: Char lưu mã Unicode còn Varchar lưu mã ASCII | C: Char có độ dài cố định còn Varchar thay đổi | D: Char lưu dữ liệu số còn Varchar lưu chuỗi | Đáp án: C
+35: Khi tạo bảng Sinhvien, nếu một cột được khai báo là diachi NVARCHAR(150) NULL, từ khóa NULL ở đây quy định điều gì? | A: Quy định cột địa chỉ chỉ được phép chứa các con số bằng 0 chứ không được chứa chữ cái | B: Cho phép người dùng có thể bỏ trống (không bắt buộc nhập dữ liệu) cho cột địa chỉ khi thêm bản ghi | C: Bắt buộc người dùng phải nhập chuỗi ký tự có chữ 'NULL' vào cột địa chỉ của mọi sinh viên | D: Thiết lập cột địa chỉ làm khóa chính duy nhất để phân biệt các sinh viên trong cùng một lớp | Đáp án: B
+36: Kiểu dữ liệu Binary(n) và Varbinary(n) trong hệ quản trị SQL Server cho phép lưu trữ dữ liệu nhị phân với kích thước n nằm trong phạm vi nào? | A: Giá trị của n nằm trong khoảng từ 1 đến 4000 | B: Giá trị của n nằm trong khoảng từ 0 đến 255 | C: Giá trị của n nằm trong khoảng từ 1 đến 1024 | D: Giá trị của n nằm trong khoảng từ 1 đến 8000 | Đáp án: D
+37: Trong thuật toán dùng Con trỏ chia đều sinh viên vào @SoLop lớp dựa vào chuỗi @chuoi = 'ABCDEF' và biến đếm @i tăng dần, công thức lấy ký tự tên lớp thông qua phép chia lấy dư @j = @i % @SoLop là gì? | A: SUBSTRING(@chuoi, @i * @SoLop, 1) | B: SUBSTRING(@chuoi, @j + 1, 1) | C: LEFT(@chuoi, @j + 1) | D: RIGHT(@chuoi, @SoLop - @j) | Đáp án: B
+38: Khi thực hiện câu lệnh SELECT LEFT(N'Công nghệ thông tin', 9) (không có mệnh đề FROM), kết quả trả về trên màn hình sẽ là chuỗi nào? | A: Trả về chuỗi gồm 9 ký tự cuối cùng là: 'thông tin' | B: Trả về con số nguyên 9 đại diện cho độ dài chuỗi | C: Hệ thống báo lỗi cú pháp vì thiếu mệnh đề FROM | D: Trả về chuỗi gồm 9 ký tự đầu tiên là: 'Công nghệ' | Đáp án: D
+39: Khi nào người thiết kế cơ sở dữ liệu nên lựa chọn tạo một chỉ mục kết hợp trên nhiều cột (Composite Index) thay vì chỉ mục đơn cột (Single-column Index)? | A: Khi bảng dữ liệu chỉ có duy nhất một cột khóa chính và không có thêm bất kỳ cột thông tin nào khác | B: Khi các cột được chọn đều thuộc kiểu dữ liệu văn bản lớn như Text, Ntext hoặc kiểu hình ảnh Image | C: Khi có hai hoặc nhiều cột thường xuyên được sử dụng cùng nhau làm điều kiện lọc trong mệnh đề WHERE | D: Khi muốn giảm dung lượng lưu trữ của tập tin nhật ký giao dịch xuống mức tối thiểu | Đáp án: C
+40: Biến toàn cục hệ thống nào trong SQL Server cho biết tổng số lượng các dòng dữ liệu hiện có trong tập kết quả của Con trỏ được mở gần nhất? | A: Biến toàn cục hệ thống @@TRANCOUNT | B: Biến toàn cục hệ thống @@CURSOR_ROWS | C: Biến toàn cục hệ thống @@FETCH_STATUS | D: Biến toàn cục hệ thống @@ROWCOUNT | Đáp án: B
+41: Trong SQL Server, kiểu dữ liệu không gian nào được sử dụng để biểu diễn vị trí và hình dạng các đối tượng trong hệ tọa độ cầu của Trái Đất? | A: Sử dụng kiểu dữ liệu không gian Geography | B: Sử dụng kiểu dữ liệu không gian Geometry | C: Sử dụng kiểu dữ liệu đa năng Sql_variant | D: Sử dụng kiểu dữ liệu toàn cầu Uniqueidentifier | Đáp án: A
+42: Trong SQL Server, một bảng dữ liệu có thể có tối đa bao nhiêu chỉ mục gom cụm vật lý (Clustered Index)? | A: Có thể tạo tối đa 255 Clustered Index trên một bảng nếu dung lượng ổ cứng của máy chủ cho phép | B: Chỉ có thể có tối đa 1 Clustered Index trên một bảng vì dữ liệu vật lý chỉ sắp xếp được theo một thứ tự | C: Có thể tạo tối đa 16 Clustered Index tương ứng với 16 cột khóa khác nhau ở trong cùng một bảng | D: Không giới hạn số lượng Clustered Index được phép tạo ra trên cùng một bảng dữ liệu người dùng | Đáp án: B
+43: Trong hàm STR(x, len [, dec]) dùng để chuyển đổi một số x sang kiểu chuỗi ký tự, nếu số x có ít chữ số hơn độ dài len thì hàm STR sẽ thêm khoảng trắng vào phía nào của chuỗi kết quả? | A: Hàm STR sẽ tự động báo lỗi tràn bộ nhớ và trả về giá trị rỗng NULL nếu độ dài số nhỏ hơn tham số len | B: Hàm STR sẽ thêm các khoảng trắng vào phía bên trái của chuỗi số, do đó thường phải dùng kèm hàm LTRIM(STR(x)) để cắt bỏ khoảng trắng thừa | C: Hàm STR sẽ thêm các khoảng trắng xen kẽ vào giữa từng chữ số của con số x được truyền vào | D: Hàm STR sẽ thêm các chữ số 0 vào phía bên phải của chuỗi số, do đó phải dùng hàm RTRIM để cắt bỏ các chữ số 0 | Đáp án: B
+44: Trong bài toán dùng Con trỏ để đánh Số báo danh tự động theo từng lớp (DanhSBD_Lop), khi chuyển sang một mã lớp mới thì biến đếm @i phải được xử lý như thế nào? | A: Biến đếm @i giữ nguyên giá trị tiếp tục tăng liên tục từ lớp đầu tiên cho đến hết tất cả các lớp trong toàn trường mà không bao giờ đặt lại bằng 1 | B: Biến đếm @i được gán bằng tổng số lượng sinh viên của lớp đó rồi giảm dần về 0 sau mỗi lần thực hiện lệnh FETCH NEXT | C: Biến đếm @i được gán lại bằng 1 (SET @i = 1) ở vòng lặp ngoài khi bắt đầu một mã lớp mới, và tăng lên 1 sau mỗi sinh viên cùng lớp ở vòng lặp trong | D: Biến đếm @i được lấy tự động từ biến hệ thống @@FETCH_STATUS cộng thêm với mã ngành học của sinh viên đó | Đáp án: C
+45: Kiểu dữ liệu Sql_variant trong SQL Server KHÔNG được phép chứa loại dữ liệu nào trong danh sách dưới đây? | A: Không chứa kiểu char, varchar, nchar, date | B: Không chứa kiểu text, ntext, image, timestamp | C: Không chứa kiểu int, smallint, tinyint, bit | D: Không chứa kiểu float, real, numeric, money | Đáp án: B
+46: Trong SQL Server 2005 và 2008, một chỉ mục kết hợp nhiều cột (Composite Index) cho phép gộp đồng thời tối đa bao nhiêu cột và giới hạn kích thước là bao nhiêu? | A: Tối đa 64 cột và kích thước chỉ mục không vượt quá 8000 byte | B: Tối đa 8 cột và kích thước chỉ mục không vượt quá 450 byte | C: Tối đa 16 cột và kích thước chỉ mục không vượt quá 900 byte | D: Tối đa 32 cột và kích thước chỉ mục không vượt quá 2000 byte | Đáp án: C
+47: Kiểu dữ liệu Uniqueidentifier dùng để lưu trữ giá trị nhị phân duy nhất toàn cầu (GUID) có kích thước lưu trữ cố định là bao nhiêu byte? | A: Có kích thước lưu trữ cố định là 8 byte | B: Có kích thước lưu trữ cố định là 4 byte | C: Có kích thước lưu trữ cố định là 16 byte | D: Có kích thước lưu trữ cố định là 32 byte | Đáp án: C
+48: Trong bài toán dùng Con trỏ để phân lớp sinh viên thành @SoLop lớp (A, B, C,...) với tỉ lệ nam nữ đồng đều nhau, câu lệnh SELECT khai báo cho Con trỏ cần sắp xếp (ORDER BY) như thế nào? | A: ORDER BY MaLop, GioiTinh, dbo.TACHTEN(HoTen) | B: ORDER BY NgaySinh DESC, DiaChi ASC | C: Không được phép sử dụng mệnh đề ORDER BY trong Con trỏ | D: ORDER BY MaSV ASC, DiemHP DESC | Đáp án: A
+49: Trong bài toán viết hàm đọc điểm nguyên ra chữ dùng một chuỗi hằng @ChuSo = N'Không,Một ,Hai ,Ba   ,Bốn ,Năm ,Sáu ,Bảy ,Tám ,Chín ,Mười ', tại sao mỗi chữ số lại được thêm khoảng trắng cho đủ độ dài 5 ký tự (kèm 1 dấu phẩy là 6)? | A: Vì kiểu dữ liệu nvarchar trong SQL Server bắt buộc mọi từ tiếng Việt phải có độ dài tối thiểu là 5 ký tự mới lưu trữ được | B: Để làm cho dung lượng bộ nhớ của biến cục bộ tăng lên đúng bằng kích thước của một trang dữ liệu trong SQL Server | C: Để có thể dùng công thức vị trí cố định SUBSTRING(@ChuSo, @Diem * 6 + 1, 5) trích xuất chính xác chữ tương ứng với số điểm mà không cần dùng CASE | D: Vì hàm SUBSTRING trong SQL Server chỉ hoạt động được khi tham số độ dài cắt chuỗi bằng 5 hoặc bội số của 5 | Đáp án: C
+50: Khi viết một thủ tục thêm mới bản ghi vào bảng SINHVIEN, để đảm bảo không bị lỗi trùng khóa chính và không bị lỗi vi phạm khóa ngoại MaLop, ta cần kiểm tra điều kiện gì trước lệnh INSERT? | A: Kiểm tra IF NOT EXISTS mã sinh viên trong bảng SINHVIEN (báo lỗi) và IF EXISTS mã lớp trong bảng DMLOP (báo lỗi) | B: Kiểm tra IF EXISTS mã sinh viên trong bảng SINHVIEN (báo trùng) và IF NOT EXISTS mã lớp trong bảng DMLOP (báo không tồn tại lớp) | C: Xóa toàn bộ dữ liệu cũ trong bảng SINHVIEN và bảng DMLOP trước khi thực hiện câu lệnh chèn sinh viên mới | D: Chỉ cần kiểm tra xem tên sinh viên có trùng với tên của giảng viên cố vấn học tập hay không rồi chèn trực tiếp | Đáp án: B`;
+
+    // Phân tích chuỗi dữ liệu từng đề thành mảng câu hỏi chuẩn hóa
+    function parseExamRaw(rawText, examName, prefix) {
+      return rawText
+        .trim()
+        .split('\n')
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const parts = line.split('|').map(p => p.trim());
+          const firstColonIdx = parts[0].indexOf(':');
+          const numStr = parts[0].slice(0, firstColonIdx).trim();
+          const question = parts[0].slice(firstColonIdx + 1).trim();
+
+          const options = {};
+          ['A', 'B', 'C', 'D'].forEach((letter, idx) => {
+            const optRaw = parts[idx + 1] || '';
+            const optColon = optRaw.indexOf(':');
+            options[letter] = optColon >= 0 ? optRaw.slice(optColon + 1).trim() : optRaw;
+          });
+
+          const ansRaw = parts[5] || '';
+          const ansColon = ansRaw.indexOf(':');
+          const answer = (ansColon >= 0 ? ansRaw.slice(ansColon + 1) : ansRaw).trim().toUpperCase();
+
+          return {
+            id: `${prefix}-${numStr}`,
+            exam: examName,
+            qNum: `Câu ${numStr}`,
+            question,
+            options,
+            answer
+          };
+        });
+    }
+
     const QUESTIONS = [
-      // --------- PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN (32 CÂU) ---------
-      // Chủ đề 1: Cách mạng tư sản và sự phát triển của CNTB (8 câu)
-      {
-        id: 'P1-1', part: 1, lesson: 1,
-        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
-        qNum: 'Câu 1 (CĐ 1)',
-        question: 'Cách mạng tư sản Anh (thế kỷ XVII) diễn ra chủ yếu dưới hình thức nào?',
-        options: {
-          A: 'Chiến tranh giành độc lập dân tộc.',
-          B: 'Nội chiến giữa Quốc hội và nhà vua.',
-          C: 'Cải cách từ trên xuống.',
-          D: 'Đấu tranh nghị trường hòa bình.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'P1-2', part: 1, lesson: 1,
-        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
-        qNum: 'Câu 2 (CĐ 1)',
-        question: 'Cách mạng tư sản Pháp (1789 - 1799) được đánh giá là',
-        options: {
-          A: 'cuộc cách mạng tư sản triệt để nhất thời cận đại.',
-          B: 'cuộc cách mạng tư sản đầu tiên trên thế giới.',
-          C: 'cuộc cách mạng tư sản không triệt để.',
-          D: 'cuộc cách mạng diễn ra dưới hình thức nội chiến.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'P1-3', part: 1, lesson: 1,
-        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
-        qNum: 'Câu 3 (CĐ 1)',
-        question: 'Cuộc cách mạng tư sản nào được coi là cuộc cách mạng tư sản đầu tiên trên thế giới?',
-        options: {
-          A: 'Cách mạng Anh (1640).',
-          B: 'Cách mạng Hà Lan (thế kỷ XVI).',
-          C: 'Cách mạng Mỹ (1776).',
-          D: 'Cách mạng Pháp (1789).'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'P1-4', part: 1, lesson: 1,
-        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
-        qNum: 'Câu 4 (CĐ 1)',
-        question: 'Đặc điểm nổi bật của chế độ chính trị nước Anh sau Cách mạng tư sản (1688) là',
-        options: {
-          A: 'chế độ cộng hòa tổng thống.',
-          B: 'chế độ quân chủ lập hiến.',
-          C: 'chế độ quân chủ chuyên chế.',
-          D: 'chế độ cộng hòa đại nghị.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'P1-5', part: 1, lesson: 1,
-        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
-        qNum: 'Câu 5 (CĐ 1)',
-        question: 'Cuộc Chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ (1775 - 1783) đã dẫn đến sự ra đời của quốc gia nào?',
-        options: {
-          A: 'Ca-na-đa.',
-          B: 'Mê-hi-cô.',
-          C: 'Hợp chúng quốc Hoa Kỳ.',
-          D: 'Bra-xin.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'P1-6', part: 1, lesson: 1,
-        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
-        qNum: 'Câu 6 (CĐ 1)',
-        question: 'Bản Hiến pháp đầu tiên của nước Mỹ (1787) đã xác lập chế độ chính trị nào?',
-        options: {
-          A: 'Quân chủ lập hiến.',
-          B: 'Cộng hòa đại nghị.',
-          C: 'Cộng hòa tổng thống, phân chia tam quyền.',
-          D: 'Cộng hòa xã hội chủ nghĩa.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'P1-7', part: 1, lesson: 1,
-        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
-        qNum: 'Câu 7 (CĐ 1)',
-        question: 'Cách mạng công nghiệp lần thứ nhất (nửa sau thế kỷ XVIII - giữa thế kỷ XIX) khởi đầu từ quốc gia nào?',
-        options: {
-          A: 'Pháp.',
-          B: 'Đức.',
-          C: 'Anh.',
-          D: 'Mỹ.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'P1-8', part: 1, lesson: 1,
-        lessonLabel: 'Chủ đề 1: Cách mạng tư sản & CNTB',
-        qNum: 'Câu 8 (CĐ 1)',
-        question: 'Thành tựu quan trọng nhất của Cách mạng công nghiệp lần thứ nhất là',
-        options: {
-          A: 'máy kéo sợi Gien-ni.',
-          B: 'máy hơi nước của Giêm Oát.',
-          C: 'đầu máy xe lửa Xti-phen-xơn.',
-          D: 'tàu thủy chạy bằng hơi nước Phơn-tơn.'
-        },
-        answer: 'B'
-      },
+      ...parseExamRaw(DE_1_RAW, 'Đề 1', 'D1'),
+      ...parseExamRaw(DE_2_RAW, 'Đề 2', 'D2'),
+      ...parseExamRaw(DE_3_RAW, 'Đề 3', 'D3')
+    ];
 
-      // Chủ đề 2: CNXH từ 1917 đến nay (5 câu)
-      {
-        id: 'P1-9', part: 1, lesson: 2,
-        lessonLabel: 'Chủ đề 2: CNXH từ 1917 đến nay',
-        qNum: 'Câu 9 (CĐ 2)',
-        question: 'Cách mạng tháng Mười Nga năm 1917 do Đảng nào lãnh đạo?',
-        options: {
-          A: 'Đảng Bôn-sê-vích.',
-          B: 'Đảng Men-sê-vích.',
-          C: 'Đảng Xã hội Cách mạng.',
-          D: 'Đảng Dân chủ Lập hiến.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'P1-10', part: 1, lesson: 2,
-        lessonLabel: 'Chủ đề 2: CNXH từ 1917 đến nay',
-        qNum: 'Câu 10 (CĐ 2)',
-        question: 'Cách mạng tháng Mười Nga năm 1917 mang tính chất là',
-        options: {
-          A: 'cách mạng dân chủ tư sản.',
-          B: 'cách mạng xã hội chủ nghĩa.',
-          C: 'cách mạng dân chủ tư sản kiểu mới.',
-          D: 'cách mạng giải phóng dân tộc.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'P1-11', part: 1, lesson: 2,
-        lessonLabel: 'Chủ đề 2: CNXH từ 1917 đến nay',
-        qNum: 'Câu 11 (CĐ 2)',
-        question: 'Người trực tiếp lãnh đạo Cách mạng tháng Mười Nga năm 1917 là',
-        options: {
-          A: 'Xta-lin.',
-          B: 'Lê-nin.',
-          C: 'Truốt-xki.',
-          D: 'Kê-ren-xki.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'P1-12', part: 1, lesson: 2,
-        lessonLabel: 'Chủ đề 2: CNXH từ 1917 đến nay',
-        qNum: 'Câu 12 (CĐ 2)',
-        question: 'Chính sách Kinh tế mới (NEP) do Lê-nin đề ra năm 1921 nhằm',
-        options: {
-          A: 'thay thế Chính sách Cộng sản thời chiến, khôi phục và phát triển kinh tế.',
-          B: 'thực hiện công nghiệp hóa xã hội chủ nghĩa.',
-          C: 'tiến hành tập thể hóa nông nghiệp.',
-          D: 'xây dựng nền kinh tế kế hoạch hóa tập trung.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'P1-13', part: 1, lesson: 2,
-        lessonLabel: 'Chủ đề 2: CNXH từ 1917 đến nay',
-        qNum: 'Câu 13 (CĐ 2)',
-        question: 'Liên bang Cộng hòa xã hội chủ nghĩa Xô viết (Liên Xô) được thành lập vào năm nào?',
-        options: {
-          A: '1917.',
-          B: '1921.',
-          C: '1922.',
-          D: '1924.'
-        },
-        answer: 'C'
-      },
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG & XÁO TRỘN CÂU HỎI + PHƯƠNG ÁN (A/B/C/D)
+    // =========================================================================
+    const LETTERS = ['A', 'B', 'C', 'D'];
 
-      // Chủ đề 3: Đông Nam Á (5 câu)
-      {
-        id: 'P1-14', part: 1, lesson: 3,
-        lessonLabel: 'Chủ đề 3: Đông Nam Á',
-        qNum: 'Câu 14 (CĐ 3)',
-        question: 'Quốc gia Đông Nam Á nào duy nhất không bị biến thành thuộc địa của chủ nghĩa thực dân phương Tây?',
-        options: {
-          A: 'Việt Nam.',
-          B: 'In-đô-nê-xi-a.',
-          C: 'Thái Lan.',
-          D: 'Phi-líp-pin.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'P1-15', part: 1, lesson: 3,
-        lessonLabel: 'Chủ đề 3: Đông Nam Á',
-        qNum: 'Câu 15 (CĐ 3)',
-        question: 'In-đô-nê-xi-a tuyên bố độc lập vào ngày nào?',
-        options: {
-          A: '17-8-1945.',
-          B: '2-9-1945.',
-          C: '12-10-1945.',
-          D: '4-7-1946.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'P1-16', part: 1, lesson: 3,
-        lessonLabel: 'Chủ đề 3: Đông Nam Á',
-        qNum: 'Câu 16 (CĐ 3)',
-        question: 'ASEAN (Hiệp hội các quốc gia Đông Nam Á) được thành lập tại đâu và vào thời gian nào?',
-        options: {
-          A: 'Gia-các-ta (In-đô-nê-xi-a), ngày 8-8-1967.',
-          B: 'Băng Cốc (Thái Lan), ngày 8-8-1967.',
-          C: 'Ma-ni-la (Phi-líp-pin), ngày 8-8-1967.',
-          D: 'Cua-la Lăm-pơ (Ma-lai-xi-a), ngày 8-8-1967.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'P1-17', part: 1, lesson: 3,
-        lessonLabel: 'Chủ đề 3: Đông Nam Á',
-        qNum: 'Câu 17 (CĐ 3)',
-        question: 'Năm 1995, Việt Nam chính thức gia nhập ASEAN, trở thành thành viên thứ bao nhiêu?',
-        options: {
-          A: '5.',
-          B: '6.',
-          C: '7.',
-          D: '8.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'P1-18', part: 1, lesson: 3,
-        lessonLabel: 'Chủ đề 3: Đông Nam Á',
-        qNum: 'Câu 18 (CĐ 3)',
-        question: 'Mục tiêu chính của ASEAN là',
-        options: {
-          A: 'hợp tác phát triển kinh tế, duy trì hòa bình và ổn định khu vực.',
-          B: 'liên minh quân sự chống lại các nước lớn.',
-          C: 'thành lập một nhà nước Đông Nam Á thống nhất.',
-          D: 'xóa bỏ hoàn toàn biên giới quốc gia giữa các nước thành viên.'
-        },
-        answer: 'A'
-      },
+    const state = {
+      exam: 'ALL', // 'ALL' | 'Đề 1' | 'Đề 2' | 'Đề 3'
+      mode: 'review', // 'review' | 'quiz'
+      searchQuery: '',
+      userAnswers: {}, // { [questionId]: originalOptionKey }
+      darkMode: false,
+      quizQuestionOrder: [],
+      quizOptionOrders: {},
+      onlyWrongQuizIds: null // null | Set<string>
+    };
 
-      // Chủ đề 4: Chiến tranh và hòa bình (6 câu)
-      {
-        id: 'P1-19', part: 1, lesson: 4,
-        lessonLabel: 'Chủ đề 4: Chiến tranh và hòa bình',
-        qNum: 'Câu 19 (CĐ 4)',
-        question: 'Nguyên nhân sâu xa của Chiến tranh thế giới thứ nhất (1914 - 1918) là',
-        options: {
-          A: 'sự phát triển không đều của chủ nghĩa tư bản và mâu thuẫn giữa các nước đế quốc về thị trường, thuộc địa.',
-          B: 'vụ ám sát Thái tử Áo-Hung tại Xa-ra-e-vô.',
-          C: 'sự trỗi dậy của chủ nghĩa phát xít.',
-          D: 'cuộc khủng hoảng kinh tế thế giới 1929 - 1933.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'P1-20', part: 1, lesson: 4,
-        lessonLabel: 'Chủ đề 4: Chiến tranh và hòa bình',
-        qNum: 'Câu 20 (CĐ 4)',
-        question: 'Chiến tranh thế giới thứ nhất (1914 - 1918) diễn ra giữa hai khối quân sự nào?',
-        options: {
-          A: 'Khối Liên minh (Đức, Áo-Hung) và khối Hiệp ước (Anh, Pháp, Nga).',
-          B: 'Khối Trục và khối Đồng minh.',
-          C: 'Khối NATO và khối Vác-sa-va.',
-          D: 'Khối Đồng minh và khối Trung lập.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'P1-21', part: 1, lesson: 4,
-        lessonLabel: 'Chủ đề 4: Chiến tranh và hòa bình',
-        qNum: 'Câu 21 (CĐ 4)',
-        question: 'Sự kiện nào đánh dấu Chiến tranh thế giới thứ hai bùng nổ?',
-        options: {
-          A: 'Đức tấn công Ba Lan (1-9-1939).',
-          B: 'Đức tấn công Liên Xô (22-6-1941).',
-          C: 'Nhật Bản đánh Trân Châu Cảng (7-12-1941).',
-          D: 'Đức chiếm Áo (3-1938).'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'P1-22', part: 1, lesson: 4,
-        lessonLabel: 'Chủ đề 4: Chiến tranh và hòa bình',
-        qNum: 'Câu 22 (CĐ 4)',
-        question: 'Ngày 7-12-1941, sự kiện nào đánh dấu Chiến tranh thế giới thứ hai lan rộng ra toàn thế giới?',
-        options: {
-          A: 'Đức tấn công Liên Xô.',
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getQuestionsByExam(examKey = state.exam) {
+      if (examKey === 'ALL') return QUESTIONS;
+      return QUESTIONS.filter(q => q.exam === examKey);
+    }
+
+    function randomizeQuiz(targetIds = null) {
+      const baseList = getQuestionsByExam();
+      const ids = targetIds || baseList.map(q => q.id);
+      state.quizQuestionOrder = shuffleArray(ids);
+      const nextOptionOrders = {};
+      QUESTIONS.forEach(q => {
+        nextOptionOrders[q.id] = shuffleArray(LETTERS);
+      });
+      state.quizOptionOrders = nextOptionOrders;
+    }
+
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      const labelEl = document.getElementById('themeLabel');
+      if (state.darkMode) {
+        htmlEl.classList.add('dark');
+        labelEl.textContent = 'Giao diện Sáng';
+      } else {
+        htmlEl.classList.remove('dark');
+        labelEl.textContent = 'Giao diện Tối';
+      }
+    }
+
+    function syncExamTabs() {
+      document.querySelectorAll('.exam-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.exam === state.exam);
+      });
+    }
+
+    function getFilteredQuestions() {
+      const examScoped = getQuestionsByExam();
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const matched = examScoped.filter(item => {
+        if (state.mode === 'quiz' && state.onlyWrongQuizIds) {
+          return state.onlyWrongQuizIds.has(item.id);
+        }
+        if (!q || state.mode === 'quiz') return true;
+        const inQuestion =
+          item.question.toLowerCase().includes(q) ||
+          item.qNum.toLowerCase().includes(q) ||
+          item.exam.toLowerCase().includes(q);
+        const inOptions = Object.values(item.options).some(opt => opt.toLowerCase().includes(q));
+        return inQuestion || inOptions;
+      });
+
+      if (state.mode === 'quiz') {
+        const rankMap = new Map();
+        state.quizQuestionOrder.forEach((id, idx) => rankMap.set(id, idx));
+        return matched.slice().sort((a, b) => (rankMap.get(a.id) ?? 0) - (rankMap.get(b.id) ?? 0));
+      }
+
+      return matched;
+    }
+
+    function renderQuizStats(filteredList) {
+      const statsBar = document.getElementById('quizStatsBar');
+      const retryWrongBtn = document.getElementById('retryWrongBtn');
+      const wrongBanner = document.getElementById('wrongModeBanner');
+
+      if (state.mode !== 'quiz') {
+        statsBar.classList.add('hidden');
+        wrongBanner.classList.add('hidden');
+        return;
+      }
+
+      statsBar.classList.remove('hidden');
+      wrongBanner.classList.toggle('hidden', !state.onlyWrongQuizIds);
+
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      filteredList.forEach(item => {
+        const chosen = state.userAnswers[item.id];
+        if (chosen) {
+          answered++;
+          if (chosen === item.answer) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+
+      const total = filteredList.length;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      document.getElementById('statAnswered').textContent = `${answered}/${total}`;
+      document.getElementById('statCorrect').textContent = String(correct);
+      document.getElementById('statWrong').textContent = String(wrong);
+      document.getElementById('statRate').textContent = `${accuracy}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      retryWrongBtn.textContent = `Ôn lại các câu làm sai (${wrong})`;
+      retryWrongBtn.disabled = wrong === 0;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const countText = document.getElementById('resultCountText');
+      const searchWrap = document.getElementById('searchWrap');
+
+      searchWrap.classList.toggle('hidden', state.mode === 'quiz');
+
+      const list = getFilteredQuestions();
+      renderQuizStats(list);
+
+      const scopeLabel = state.exam === 'ALL' ? 'Tất cả 3 đề' : state.exam;
+      const modeLabel = state.mode === 'review' ? 'Ôn tập (Xem đáp án)' : 'Luyện thi (Ngẫu nhiên)';
+      countText.textContent = `Hiển thị ${list.length} câu hỏi • ${scopeLabel} • ${modeLabel}`;
+
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      list.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'q-card';
+
+        const header = document.createElement('div');
+        header.className = 'q-header';
+
+        const badge = document.createElement('span');
+        badge.className = 'q-badge';
+        badge.textContent = `SQL Server • ${item.exam}`;
+
+        const indexTag = document.createElement('span');
+        indexTag.className = 'q-index';
+        indexTag.textContent = `#${idx + 1}`;
+
+        header.appendChild(badge);
+        header.appendChild(indexTag);
+
+        const title = document.createElement('h2');
+        title.className = 'q-title';
+
+        const qNumSpan = document.createElement('span');
+        qNumSpan.className = 'q-num';
+        qNumSpan.textContent = `${item.qNum}:`;
+
+        title.appendChild(qNumSpan);
+        title.appendChild(document.createTextNode(` ${item.question}`));
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options-list';
+
+        const optionKeysInDisplayOrder =
+          state.mode === 'quiz'
+            ? (state.quizOptionOrders[item.id] || LETTERS)
+            : LETTERS;
+
+        const chosenOriginalKey = state.userAnswers[item.id] || null;
+        const correctAnswerText = item.options[item.answer];
+
+        optionKeysInDisplayOrder.forEach((originalKey, displayIdx) => {
+          const displayLetter = LETTERS[displayIdx];
+          const optionText = item.options[originalKey];
+          const isCorrectOption = originalKey === item.answer || optionText === correctAnswerText;
+          const isChosenOption = originalKey === chosenOriginalKey;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'opt-letter';
+          letterSpan.textContent = displayLetter;
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'opt-text';
+          textSpan.textContent = optionText;
+
+          const tagSpan = document.createElement('span');
+          tagSpan.className = 'opt-tag';
+
+          if (state.mode === 'review') {
+            btn.disabled = true;
+            if (isCorrectOption) {
+              btn.classList.add('correct');
+              tagSpan.textContent = 'Đáp án đúng';
+            } else {
+              btn.classList.add('dimmed');
+            }
+          } else {
+            if (!chosenOriginalKey) {
+              btn.classList.add('interactive');
+              btn.addEventListener('click', () => {
+                state.userAnswers[item.id] = originalKey;
+                renderQuestions();
+              });
+            } else {
+              btn.disabled = true;
+              if (isCorrectOption) {
+                btn.classList.add('correct');
+                tagSpan.textContent = 'Đáp án đúng';
+              } else if (isChosenOption) {
+                btn.classList.add('wrong');
+                tagSpan.textContent = 'Bạn chọn sai';
+              } else {
+                btn.classList.add('dimmed');
+              }
+            }
+          }
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          if (tagSpan.textContent) {
+            btn.appendChild(tagSpan);
+          }
+
+          optionsDiv.appendChild(btn);
+        });
+
+        card.appendChild(header);
+        card.appendChild(title);
+        card.appendChild(optionsDiv);
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // SỰ KIỆN ĐIỀU KHIỂN
+    // =========================================================================
+    document.querySelectorAll('.exam-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const nextExam = tab.dataset.exam;
+        if (state.exam === nextExam) return;
+        state.exam = nextExam;
+        state.onlyWrongQuizIds = null;
+        state.userAnswers = {};
+        syncExamTabs();
+        if (state.mode === 'quiz') {
+          randomizeQuiz();
+        }
+        renderQuestions();
+      });
+    });
+
+    document.getElementById('modeReviewBtn').addEventListener('click', () => {
+      state.mode = 'review';
+      state.onlyWrongQuizIds = null;
+      document.getElementById('modeReviewBtn').classList.add('active');
+      document.getElementById('modeQuizBtn').classList.remove('active');
+      renderQuestions();
+    });
+
+    document.getElementById('modeQuizBtn').addEventListener('click', () => {
+      state.mode = 'quiz';
+      state.onlyWrongQuizIds = null;
+      state.userAnswers = {};
+      document.getElementById('modeQuizBtn').classList.add('active');
+      document.getElementById('modeReviewBtn').classList.remove('active');
+      randomizeQuiz();
+      renderQuestions();
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    searchInput.addEventListener('input', e => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+      renderQuestions();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderQuestions();
+    });
+
+    document.getElementById('shuffleQuizBtn').addEventListener('click', () => {
+      state.onlyWrongQuizIds = null;
+      state.userAnswers = {};
+      randomizeQuiz();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('retryWrongBtn').addEventListener('click', () => {
+      const currentList = getFilteredQuestions();
+      const wrongIds = currentList
+        .filter(item => state.userAnswers[item.id] && state.userAnswers[item.id] !== item.answer)
+        .map(item => item.id);
+
+      if (wrongIds.length === 0) return;
+
+      state.onlyWrongQuizIds = new Set(wrongIds);
+      state.userAnswers = {};
+      randomizeQuiz(wrongIds);
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      state.onlyWrongQuizIds = null;
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      if (state.mode === 'quiz') {
+        state.userAnswers = {};
+        randomizeQuiz();
+      }
+      renderQuestions();
+    });
+
+    // Khởi chạy ứng dụng
+    syncExamTabs();
+    randomizeQuiz();
+    applyTheme();
+    renderQuestions();
+  </script>
+</body>
+</html>
+```
